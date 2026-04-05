@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="互动体验 - AR非遗展示、互动小游戏、虚拟展厅、DIY教程">
+    <title>互动体验 - 非遗绘梦，缤纷社区</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 虚拟展厅样式 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+        
+        /* 图片查看器 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 10px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .lightbox-close:hover {
+            color: var(--gold-color);
+        }
+        .lightbox-nav {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .lightbox-nav button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        .lightbox-nav button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* 视频卡片 */
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        .video-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-btn {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: var(--primary-color);
+            transition: transform 0.3s, background 0.3s;
+        }
+        .video-thumbnail:hover .play-btn {
+            transform: scale(1.1);
+            background: white;
+        }
+        
+        /* 游戏区域 */
+        .game-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--accent-color), var(--gold-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+        }
+        .puzzle-piece.empty {
+            background: #e0e0e0;
+            cursor: default;
+        }
+        .puzzle-piece.empty:hover {
+            transform: none;
+        }
+        
+        /* 配色游戏 */
+        .color-game {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            padding: 20px;
+        }
+        .color-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s, border-color 0.3s;
+        }
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        .color-option.selected {
+            border-color: var(--primary-color);
+        }
+        .pattern-preview {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 15px;
+            border: 3px solid #ddd;
+            transition: background 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">非遗绘梦 · 云客厅</a>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="feiyi-baike.html">非遗百科</a></li>
+            <li><a href="community.html">社区动态</a></li>
+            <li><a href="experience.html">互动体验</a></li>
+            <li><a href="index.html#register">活动报名</a></li>
+            <li><a href="message.html">留言板</a></li>
+        </ul>
+    </nav>
+
+    <!-- 页面头部 -->
+    <header class="baike-hero" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/images/experience-hero.jpg'); background-color: var(--ink-color);">
+        <h1>互动体验</h1>
+    </header>
+
+    <!-- 功能导航 -->
+    <section style="background: var(--bg-light); padding: 30px 50px;">
+        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <a href="#gallery" class="btn" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">虚拟展厅</a>
+            <a href="#games" class="btn" style="background: linear-gradient(135deg, #f093fb, #f5576c);">互动游戏</a>
+            <a href="#videos" class="btn" style="background: linear-gradient(135deg, #667eea, #764ba2);">视频欣赏</a>
+            <a href="#quiz" class="btn" style="background: linear-gradient(135deg, var(--jade-color), #3CB371);">知识问答</a>
+        </div>
+    </section>
+
+    <!-- 虚拟展厅 -->
+    <section id="gallery" style="padding: 60px 50px; background: white;">
+        <div class="section-title scroll-reveal">
+            <h2>虚拟展厅</h2>
+            <p>足不出户，在线欣赏非遗作品</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(0)">
+                <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2VpeTJhVDNqLlNrIQUAcXVuZ3o!.jpeg" alt="瓦猫作品">
+                <div class="overlay">
+                    <h4>瓦猫作品</h4>
+                    <p>云南传统镇宅神兽</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(1)">
+                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFBKnlhQXRrVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品">
+                <div class="overlay">
+                    <h4>扎染作品</h4>
+                    <p>白族传统蓝白艺术</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(2)">
+                <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg" alt="剪纸作品">
+                <div class="overlay">
+                    <h4>剪纸作品</h4>
+                    <p>指尖上的艺术</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(3)">
+                <img src="assets/images/年画/微信图片_20260405192210_2177_42.jpg" alt="年画作品">
+                <div class="overlay">
+                    <h4>年画作品</h4>
+                    <p>喜庆吉祥的祝福</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(4)">
+                <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0dBclFhSkNJeUNBIQUAcXVuZ3o!.jpeg" alt="金箔画作品">
+                <div class="overlay">
+                    <h4>金箔画作品</h4>
+                    <p>金光闪耀的艺术</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(5)">
+                <img src="assets/images/捶草印花/微信图片_20260405192753_2183_42.jpg" alt="捶草印花作品">
+                <div class="overlay">
+                    <h4>捶草印花作品</h4>
+                    <p>自然的馈赠</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(6)">
+                <img src="assets/images/刀画/微信图片_20260405192750_2181_42.jpg" alt="刀画作品">
+                <div class="overlay">
+                    <h4>刀画作品</h4>
+                    <p>刀尖上的艺术</p>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(7)">
+                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM25rOFphYUhBdWhzIQUAcXVuZ3o!.jpeg" alt="拓印作品">
+                <div class="overlay">
+                    <h4>拓印作品</h4>
+                    <p>历史的印记</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片查看器 -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="作品大图">
+        <div class="lightbox-nav">
+            <button onclick="prevImage()">上一张</button>
+            <button onclick="nextImage()">下一张</button>
+        </div>
+    </div>
+
+    <!-- 互动游戏 -->
+    <section id="games" style="padding: 60px 50px; background: linear-gradient(135deg, #f093fb, #f5576c);">
+        <div class="section-title scroll-reveal">
+            <h2 style="color: white;">互动小游戏</h2>
+            <p style="color: rgba(255,255,255,0.9);">寓教于乐，在游戏中学习非遗知识</p>
+        </div>
+
+        <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+            <!-- 瓦猫拼图游戏 -->
+            <div class="game-container scroll-reveal">
+                <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">瓦猫拼图</h3>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 20px;">点击数字方块，按顺序排列1-8</p>
+                <div class="puzzle-grid" id="puzzleGrid"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <span id="puzzleMoves">步数: 0</span>
+                    <button onclick="shufflePuzzle()" class="btn" style="margin-left: 15px;">重新开始</button>
+                </div>
+            </div>
+
+            <!-- 扎染配色游戏 -->
+            <div class="game-container scroll-reveal">
+                <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">扎染配色</h3>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 10px;">选择颜色创作你的扎染图案</p>
+                <div class="pattern-preview" id="patternPreview" style="background: #4169E1;"></div>
+                <div class="color-game" id="colorOptions">
+                    <div class="color-option" style="background: #4169E1;" onclick="selectColor('#4169E1', this)"></div>
+                    <div class="color-option" style="background: #1E90FF;" onclick="selectColor('#1E90FF', this)"></div>
+                    <div class="color-option" style="background: #00BFFF;" onclick="selectColor('#00BFFF', this)"></div>
+                    <div class="color-option" style="background: #87CEEB;" onclick="selectColor('#87CEEB', this)"></div>
+                    <div class="color-option" style="background: #00A86B;" onclick="selectColor('#00A86B', this)"></div>
+                    <div class="color-option" style="background: #3CB371;" onclick="selectColor('#3CB371', this)"></div>
+                    <div class="color-option" style="background: #C41E3A;" onclick="selectColor('#C41E3A', this)"></div>
+                    <div class="color-option" style="background: #FFD700;" onclick="selectColor('#FFD700', this)"></div>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <button onclick="generatePattern()" class="btn">生成图案</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频欣赏 -->
+    <section id="videos" style="padding: 60px 50px; background: var(--ink-color); color: white;">
+        <div class="section-title scroll-reveal">
+            <h2 style="color: var(--gold-color);">视频欣赏</h2>
+            <p style="color: rgba(255,255,255,0.8);">深入了解非遗背后的故事</p>
+        </div>
+
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div class="scroll-reveal" id="mainVideoContainer" style="background: rgba(255,255,255,0.1); border-radius: 15px; overflow: hidden;">
+                <div id="videoPlayer" style="aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #1a1a1a;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 4em; margin-bottom: 20px;">🎬</div>
+                        <p style="font-size: 1.2em;">选择下方视频开始播放</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('wamao')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                    <p>瓦猫制作技艺</p>
+                </div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('zharan')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                    <p>白族扎染工艺</p>
+                </div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('jianzhi')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                    <p>剪纸艺术传承</p>
+                </div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('jinbohua')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                    <p>金箔画创作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 知识问答 -->
+    <section id="quiz" style="padding: 60px 50px; background: white;">
+        <div class="section-title scroll-reveal">
+            <h2>非遗知识问答</h2>
+            <p>测试一下你对非遗文化的了解</p>
+        </div>
+
+        <div id="quiz-container" class="scroll-reveal" style="max-width: 700px; margin: 0 auto; background: var(--bg-light); padding: 40px; border-radius: 15px;">
+            <div id="quiz-question" style="font-size: 1.3em; margin-bottom: 25px; color: var(--primary-color); font-weight: bold;"></div>
+            <div id="quiz-options" style="display: flex; flex-direction: column; gap: 15px;"></div>
+            <div id="quiz-result" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none;"></div>
+            <button id="next-btn" onclick="nextQuestion()" class="btn" style="margin-top: 20px; display: none;">下一题</button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">非遗绘梦 · 云客厅</div>
+            <p>传承非遗文化 · 缤纷社区生活</p>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="feiyi-baike.html">非遗百科</a>
+                <a href="community.html">社区动态</a>
+                <a href="experience.html">互动体验</a>
+                <a href="index.html#register">活动报名</a>
+                <a href="message.html">留言板</a>
+            </div>
+            <div class="copyright">
+                <p>© 2026 非遗绘梦项目组 | 2026年计算机设计大赛参赛作品</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // ==================== 虚拟展厅功能 ====================
+        const galleryImages = [
+            'assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2VpeTJhVDNqLlNrIQUAcXVuZ3o!.jpeg',
+            'assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFBKnlhQXRrVmdZIQUAcXVuZ3o!.jpeg',
+            'assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg',
+            'assets/images/年画/微信图片_20260405192210_2177_42.jpg',
+            'assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0dBclFhSkNJeUNBIQUAcXVuZ3o!.jpeg',
+            'assets/images/捶草印花/微信图片_20260405192753_2183_42.jpg',
+            'assets/images/刀画/微信图片_20260405192750_2181_42.jpg',
+            'assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM25rOFphYUhBdWhzIQUAcXVuZ3o!.jpeg'
+        ];
+        let currentImageIndex = 0;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            document.getElementById('lightbox-img').src = galleryImages[index];
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            document.getElementById('lightbox-img').src = galleryImages[currentImageIndex];
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            document.getElementById('lightbox-img').src = galleryImages[currentImageIndex];
+        }
+
+        // 点击背景关闭
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        // ==================== 瓦猫拼图游戏 ====================
+        let puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        let puzzleMoves = 0;
+
+        function shufflePuzzle() {
+            puzzleMoves = 0;
+            document.getElementById('puzzleMoves').textContent = '步数: 0';
+            
+            // 随机打乱（确保可解）
+            do {
+                puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+                for (let i = puzzleState.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [puzzleState[i], puzzleState[j]] = [puzzleState[j], puzzleState[i]];
+                }
+            } while (!isSolvable(puzzleState));
+            
+            renderPuzzle();
+        }
+
+        function isSolvable(puzzle) {
+            let inversions = 0;
+            for (let i = 0; i < 8; i++) {
+                for (let j = i + 1; j < 9; j++) {
+                    if (puzzle[i] && puzzle[j] && puzzle[i] > puzzle[j]) {
+                        inversions++;
+                    }
+                }
+            }
+            return inversions % 2 === 0;
+        }
+
+        function renderPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            grid.innerHTML = '';
+            puzzleState.forEach((num, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece' + (num === 0 ? ' empty' : '');
+                piece.textContent = num === 0 ? '' : num;
+                piece.onclick = () => movePiece(index);
+                grid.appendChild(piece);
+            });
+        }
+
+        function movePiece(index) {
+            const emptyIndex = puzzleState.indexOf(0);
+            const validMoves = [];
+            
+            if (emptyIndex % 3 !== 0) validMoves.push(emptyIndex - 1);
+            if (emptyIndex % 3 !== 2) validMoves.push(emptyIndex + 1);
+            if (emptyIndex >= 3) validMoves.push(emptyIndex - 3);
+            if (emptyIndex < 6) validMoves.push(emptyIndex + 3);
+
+            if (validMoves.includes(index)) {
+                puzzleMoves++;
+                document.getElementById('puzzleMoves').textContent = '步数: ' + puzzleMoves;
+                [puzzleState[index], puzzleState[emptyIndex]] = [puzzleState[emptyIndex], puzzleState[index]];
+                renderPuzzle();
+                
+                if (checkPuzzleWin()) {
+                    setTimeout(() => alert('恭喜完成！共用 ' + puzzleMoves + ' 步'), 100);
+                }
+            }
+        }
+
+        function checkPuzzleWin() {
+            for (let i = 0; i < 8; i++) {
+                if (puzzleState[i] !== i + 1) return false;
+            }
+            return puzzleState[8] === 0;
+        }
+
+        // 初始化拼图
+        shufflePuzzle();
+
+        // ==================== 扎染配色游戏 ====================
+        let selectedColor = '#4169E1';
+
+        function selectColor(color, element) {
+            selectedColor = color;
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function generatePattern() {
+            const preview = document.getElementById('patternPreview');
+            const patterns = [
+                `linear-gradient(135deg, ${selectedColor} 25%, white 25%, white 50%, ${selectedColor} 50%, ${selectedColor} 75%, white 75%)`,
+                `linear-gradient(45deg, ${selectedColor}, white, ${selectedColor})`,
+                `linear-gradient(90deg, ${selectedColor} 50%, white 50%)`,
+                `radial-gradient(circle, ${selectedColor} 30%, white 30%, white 60%, ${selectedColor} 60%)`,
+                `linear-gradient(135deg, white 25%, ${selectedColor} 25%, ${selectedColor} 50%, white 50%, white 75%, ${selectedColor} 75%)`
+            ];
+            preview.style.background = patterns[Math.floor(Math.random() * patterns.length)];
+            preview.style.backgroundSize = '40px 40px';
+        }
+
+        // ==================== 视频功能 ====================
+        function loadVideo(type) {
+            const videoTitles = {
+                'wamao': '瓦猫制作技艺',
+                'zharan': '白族扎染工艺',
+                'jianzhi': '剪纸艺术传承',
+                'jinbohua': '金箔画创作'
+            };
+            
+            const player = document.getElementById('videoPlayer');
+            player.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 3em; margin-bottom: 20px;">🎬</div>
+                    <h3 style="margin-bottom: 15px;">${videoTitles[type]}</h3>
+                    <p style="color: rgba(255,255,255,0.7);">视频功能已就绪</p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.9em; margin-top: 10px;">请将视频文件放入 assets/videos/ 目录</p>
+                </div>
+            `;
+            
+            // 高亮当前选中
+            document.querySelectorAll('.video-thumb-card').forEach(card => {
+                card.style.background = 'rgba(255,255,255,0.05)';
+            });
+            event.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+        }
+
+        // ==================== 知识问答功能 ====================
+        const quizData = [
+            {
+                question: "瓦猫是哪个地区的传统民间艺术？",
+                options: ["云南", "四川", "贵州", "广西"],
+                answer: 0
+            },
+            {
+                question: "白族扎染主要使用什么植物提取染料？",
+                options: ["蓝莓", "板蓝根", "紫草", "靛蓝草"],
+                answer: 1
+            },
+            {
+                question: "剪纸被列入联合国非遗名录是在哪一年？",
+                options: ["2006年", "2009年", "2011年", "2015年"],
+                answer: 1
+            },
+            {
+                question: "以下哪个不是著名的年画产地？",
+                options: ["天津杨柳青", "苏州桃花坞", "浙江乌镇", "四川绵竹"],
+                answer: 2
+            },
+            {
+                question: "瓦猫通常被安置在房屋的什么位置？",
+                options: ["门口", "窗户", "屋脊", "墙角"],
+                answer: 2
+            },
+            {
+                question: "捶草印花使用什么工具敲打植物？",
+                options: ["木槌", "石锤", "铁锤", "橡胶锤"],
+                answer: 0
+            },
+            {
+                question: "刀画的主要创作工具是什么？",
+                options: ["毛笔", "钢刀", "铅笔", "油画刷"],
+                answer: 1
+            },
+            {
+                question: "拓印时使用的纸张通常是？",
+                options: ["A4纸", "宣纸", "卡纸", "报纸"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('quiz-question').textContent = (currentQuestion + 1) + '. ' + q.question;
+
+            const optionsHtml = q.options.map((opt, i) =>
+                `<button onclick="checkAnswer(${i})" style="width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 8px; background: white; font-size: 1em; cursor: pointer; text-align: left; transition: all 0.3s;">${opt}</button>`
+            ).join('');
+
+            document.getElementById('quiz-options').innerHTML = optionsHtml;
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+        }
+
+        function checkAnswer(selected) {
+            const q = quizData[currentQuestion];
+            const resultDiv = document.getElementById('quiz-result');
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) {
+                    btn.style.background = '#00A86B';
+                    btn.style.color = 'white';
+                    btn.style.borderColor = '#00A86B';
+                } else if (i === selected) {
+                    btn.style.background = '#C41E3A';
+                    btn.style.color = 'white';
+                    btn.style.borderColor = '#C41E3A';
+                }
+            });
+
+            if (selected === q.answer) {
+                score++;
+                resultDiv.innerHTML = '✓ 回答正确！';
+                resultDiv.style.background = '#d4edda';
+                resultDiv.style.color = '#155724';
+            } else {
+                resultDiv.innerHTML = '✗ 回答错误，正确答案是：' + q.options[q.answer];
+                resultDiv.style.background = '#f8d7da';
+                resultDiv.style.color = '#721c24';
+            }
+
+            resultDiv.style.display = 'block';
+
+            if (currentQuestion < quizData.length - 1) {
+                document.getElementById('next-btn').style.display = 'inline-block';
+                document.getElementById('next-btn').textContent = '下一题';
+            } else {
+                document.getElementById('next-btn').style.display = 'inline-block';
+                document.getElementById('next-btn').textContent = '查看结果';
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-question').textContent = '问答结束！';
+            document.getElementById('quiz-options').innerHTML = '';
+            document.getElementById('quiz-result').innerHTML = `你的得分：${score} / ${quizData.length}<br><br>${score === quizData.length ? '太棒了！你是非遗达人！' : score >= 5 ? '不错哦，继续学习吧！' : '还需努力，多了解非遗知识哦！'}`;
+            document.getElementById('quiz-result').style.background = '#fff3cd';
+            document.getElementById('quiz-result').style.color = '#856404';
+            document.getElementById('quiz-result').style.display = 'block';
+            document.getElementById('next-btn').textContent = '重新开始';
+            document.getElementById('next-btn').onclick = function() {
+                currentQuestion = 0;
+                score = 0;
+                loadQuestion();
+                this.onclick = nextQuestion;
+            };
+        }
+
+        // 初始化问答
+        loadQuestion();
+    </script>
+</body>
+</html>

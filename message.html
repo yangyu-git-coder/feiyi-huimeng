@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="留言板 - 分享你对非遗文化的感受与建议">
+    <title>留言板 - 非遗绘梦，缤纷社区</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">非遗绘梦 · 云客厅</a>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="feiyi-baike.html">非遗百科</a></li>
+            <li><a href="community.html">社区动态</a></li>
+            <li><a href="experience.html">互动体验</a></li>
+            <li><a href="index.html#register">活动报名</a></li>
+            <li><a href="message.html">留言板</a></li>
+        </ul>
+    </nav>
+
+    <!-- 页面头部 -->
+    <header class="baike-hero" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/images/message-hero.jpg'); background-color: var(--primary-color);">
+        <h1>留言板</h1>
+    </header>
+
+    <!-- 留言表单 -->
+    <section class="message-section">
+        <div class="section-title scroll-reveal">
+            <h2>分享你的想法</h2>
+            <p>你的每一条留言都是对非遗传承的支持</p>
+        </div>
+
+        <form id="messageForm" class="message-form scroll-reveal">
+            <div class="form-group">
+                <label for="name">你的名字</label>
+                <input type="text" id="name" name="name" placeholder="请输入你的名字" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">电子邮箱（选填）</label>
+                <input type="email" id="email" name="email" placeholder="方便我们回复你">
+            </div>
+
+            <div class="form-group">
+                <label for="content">留言内容</label>
+                <textarea id="content" name="content" rows="5" placeholder="分享你对非遗文化的感受、建议或你想说的话..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn">提交留言</button>
+        </form>
+
+        <!-- 留言列表 -->
+        <div class="section-title scroll-reveal" style="margin-top: 60px;">
+            <h2>留言墙</h2>
+            <p>看看大家都在说什么</p>
+        </div>
+
+        <div id="messageList" class="message-list">
+            <!-- 示例留言 -->
+            <div class="message-item scroll-reveal">
+                <div class="message-header">
+                    <span class="message-author">张女士</span>
+                    <span class="message-time">2024-03-15 14:30</span>
+                </div>
+                <div class="message-content">参加了瓦猫制作活动，太有意思了！第一次亲手捏瓦猫，虽然有点丑但是很有成就感。希望社区能多举办这样的活动！</div>
+            </div>
+
+            <div class="message-item scroll-reveal">
+                <div class="message-header">
+                    <span class="message-author">李先生</span>
+                    <span class="message-time">2024-03-10 09:15</span>
+                </div>
+                <div class="message-content">带孩子参加了扎染活动，孩子玩得很开心，也学到了很多传统文化知识。这种寓教于乐的方式非常好，支持！</div>
+            </div>
+
+            <div class="message-item scroll-reveal">
+                <div class="message-header">
+                    <span class="message-author">王同学</span>
+                    <span class="message-time">2024-03-05 16:45</span>
+                </div>
+                <div class="message-content">作为大学生，以前对非遗了解不多，通过这个网站和活动，我深深被传统手工艺的魅力吸引了。希望能加入志愿者团队！</div>
+            </div>
+
+            <div class="message-item scroll-reveal">
+                <div class="message-header">
+                    <span class="message-author">陈阿姨</span>
+                    <span class="message-time">2024-02-28 11:20</span>
+                </div>
+                <div class="message-content">小时候看我奶奶剪纸，没想到现在还能在社区里学到。感谢传承人们的付出，让我们这些老一辈的记忆得以延续。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section style="background: var(--bg-light); padding: 60px 50px;">
+        <div class="section-title scroll-reveal">
+            <h2>联系我们</h2>
+            <p>欢迎与我们取得联系</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+            <div class="scroll-reveal" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">📍</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">活动地点</h3>
+                <p>云南省昆明市呈贡区致远社区文化中心</p>
+            </div>
+
+            <div class="scroll-reveal" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">📧</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">电子邮箱</h3>
+                <p>1394076724@qq.com</p>
+            </div>
+
+            <div class="scroll-reveal" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">📱</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">微信公众号</h3>
+                <p style="color: var(--text-light);">扫码关注获取最新活动信息</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 志愿者报名 -->
+    <section style="background: linear-gradient(135deg, var(--accent-color), #E74C3C); padding: 60px 50px; color: white; text-align: center;">
+        <div class="scroll-reveal">
+            <h2 style="font-size: 2em; margin-bottom: 20px; font-family: 'STXingkai', '华文行楷', cursive;">成为非遗传承志愿者</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px; font-size: 1.1em;">我们正在招募热爱传统文化的志愿者，一起推动非遗进社区活动。无论你是学生、上班族还是退休人士，只要热爱非遗，我们都欢迎你的加入！</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn" style="background: white; color: var(--accent-color);" onclick="alert('报名功能即将上线！'); return false;">立即报名</a>
+                <a href="community.html" class="btn" style="background: transparent; border: 2px solid white;">了解更多</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">非遗绘梦 · 云客厅</div>
+            <p>传承非遗文化 · 缤纷社区生活</p>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="feiyi-baike.html">非遗百科</a>
+                <a href="community.html">社区动态</a>
+                <a href="experience.html">互动体验</a>
+                <a href="index.html#register">活动报名</a>
+                <a href="message.html">留言板</a>
+            </div>
+            <div class="copyright">
+                <p>© 2026 非遗绘梦项目组 | 2026年计算机设计大赛参赛作品</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
