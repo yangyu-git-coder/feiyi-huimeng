@@ -17,7 +17,7 @@
         .gallery-item {
             position: relative;
             overflow: hidden;
-            border-radius: 15px;
+            border-radius: 2px;
             cursor: pointer;
             aspect-ratio: 4/3;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
@@ -67,7 +67,7 @@
         .lightbox img {
             max-width: 90%;
             max-height: 80vh;
-            border-radius: 10px;
+            border-radius: 2px;
         }
         .lightbox-close {
             position: absolute;
@@ -87,23 +87,23 @@
             margin-top: 20px;
         }
         .lightbox-nav button {
-            background: rgba(255,255,255,0.2);
+            background: rgba(240,228,204,0.15);
             border: none;
             color: white;
             padding: 15px 30px;
-            border-radius: 8px;
+            border-radius: 2px;
             cursor: pointer;
             font-size: 1em;
             transition: background 0.3s;
         }
         .lightbox-nav button:hover {
-            background: rgba(255,255,255,0.3);
+            background: rgba(240,228,204,0.25);
         }
         
         /* 视频卡片 */
         .video-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 2px;
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             transition: transform 0.3s;
@@ -146,7 +146,7 @@
         /* 游戏区域 */
         .game-container {
             background: white;
-            border-radius: 15px;
+            border-radius: 2px;
             padding: 30px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
@@ -160,7 +160,7 @@
         .puzzle-piece {
             aspect-ratio: 1;
             background: linear-gradient(135deg, var(--accent-color), var(--gold-color));
-            border-radius: 8px;
+            border-radius: 2px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -206,13 +206,31 @@
             width: 200px;
             height: 200px;
             margin: 20px auto;
-            border-radius: 15px;
-            border: 3px solid #ddd;
+            border-radius: 2px;
+            border: 1px solid rgba(201, 168, 76, 0.3);
             transition: background 0.3s;
         }
     </style>
 </head>
 <body>
+    <!-- 加载动画 -->
+    <div class="loading-overlay">
+        <div class="loading-logo">非遗绘梦</div>
+        <div class="loading-ink"></div>
+    </div>
+
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress"></div>
+
+    <!-- 粒子背景 -->
+    <div class="particles-container"></div>
+
+    <!-- 鼠标光效 -->
+    <div class="mouse-glow"></div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" title="切换主题">🌙</button>
+
     <!-- 导航栏 -->
     <nav class="navbar">
         <a href="index.html" class="logo">非遗绘梦 · 云客厅</a>
@@ -223,6 +241,7 @@
             <li><a href="experience.html">互动体验</a></li>
             <li><a href="index.html#register">活动报名</a></li>
             <li><a href="message.html">留言板</a></li>
+            <li><a href="admin.html" class="admin-btn">管理后台</a></li>
         </ul>
     </nav>
 
@@ -242,10 +261,13 @@
     </section>
 
     <!-- 虚拟展厅 -->
-    <section id="gallery" style="padding: 60px 50px; background: white;">
-        <div class="section-title scroll-reveal">
-            <h2>虚拟展厅</h2>
-            <p>足不出户，在线欣赏非遗作品</p>
+    <section id="gallery" style="padding: 60px 50px; background: var(--paper-color);">
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-blue" style="background-image: url('assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFBKnlhQXRrVmdZIQUAcXVuZ3o!.jpeg'); background-color: #4169E1;">
+            <div class="bg-content">
+                <div class="bg-title">虚拟展厅</div>
+                <div class="bg-subtitle">足不出户，在线欣赏非遗作品</div>
+            </div>
         </div>
 
         <div class="gallery-grid">
@@ -319,10 +341,13 @@
     </div>
 
     <!-- 互动游戏 -->
-    <section id="games" style="padding: 60px 50px; background: linear-gradient(135deg, #f093fb, #f5576c);">
-        <div class="section-title scroll-reveal">
-            <h2 style="color: white;">互动小游戏</h2>
-            <p style="color: rgba(255,255,255,0.9);">寓教于乐，在游戏中学习非遗知识</p>
+    <section id="games" style="padding: 60px 50px; background: linear-gradient(135deg, var(--accent-color), #8B1A1A);">
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-red" style="background-image: url('assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2VpeTJhVDNqLlNrIQUAcXVuZ3o!.jpeg'); background-color: #C41E3A;">
+            <div class="bg-content">
+                <div class="bg-title" style="color: white;">互动小游戏</div>
+                <div class="bg-subtitle">寓教于乐，在游戏中学习非遗知识</div>
+            </div>
         </div>
 
         <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
@@ -361,14 +386,20 @@
 
     <!-- 视频欣赏 -->
     <section id="videos" style="padding: 60px 50px; background: var(--ink-color); color: white;">
-        <div class="section-title scroll-reveal">
-            <h2 style="color: var(--gold-color);">视频欣赏</h2>
-            <p style="color: rgba(255,255,255,0.8);">深入了解非遗背后的故事</p>
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-ink" style="background-image: url('assets/images/刀画/微信图片_20260405192750_2181_42.jpg');">
+            <div class="bg-content">
+                <div class="bg-title" style="color: var(--gold-color);">视频欣赏</div>
+                <div class="bg-subtitle">深入了解非遗背后的故事</div>
+            </div>
         </div>
 
         <div style="max-width: 900px; margin: 0 auto;">
-            <div class="scroll-reveal" id="mainVideoContainer" style="background: rgba(255,255,255,0.1); border-radius: 15px; overflow: hidden;">
-                <div id="videoPlayer" style="aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #1a1a1a;">
+            <div class="scroll-reveal" id="mainVideoContainer" style="background: rgba(240,228,204,0.08); border-radius: 2px; overflow: hidden;">
+                <video id="mainVideo" style="width: 100%; aspect-ratio: 16/9; background: #1a1a1a; display: none;" controls preload="metadata">
+                    您的浏览器不支持视频播放
+                </video>
+                <div id="videoPlaceholder" style="aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: #1a1a1a;">
                     <div style="text-align: center;">
                         <div style="font-size: 4em; margin-bottom: 20px;">🎬</div>
                         <p style="font-size: 1.2em;">选择下方视频开始播放</p>
@@ -377,20 +408,20 @@
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
-                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('wamao')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
-                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('wamao')" style="background: rgba(240,228,204,0.05); padding: 20px; border-radius: 2px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🐱</div>
                     <p>瓦猫制作技艺</p>
                 </div>
-                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('zharan')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
-                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('zharan')" style="background: rgba(240,228,204,0.05); padding: 20px; border-radius: 2px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🎨</div>
                     <p>白族扎染工艺</p>
                 </div>
-                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('jianzhi')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
-                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('jianzhi')" style="background: rgba(240,228,204,0.05); padding: 20px; border-radius: 2px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">✂️</div>
                     <p>剪纸艺术传承</p>
                 </div>
-                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('jinbohua')" style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: background 0.3s;">
-                    <div style="font-size: 2em; margin-bottom: 10px;">🎬</div>
+                <div class="scroll-reveal video-thumb-card" onclick="loadVideo('jinbohua')" style="background: rgba(240,228,204,0.05); padding: 20px; border-radius: 2px; text-align: center; cursor: pointer; transition: background 0.3s;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">✨</div>
                     <p>金箔画创作</p>
                 </div>
             </div>
@@ -398,16 +429,19 @@
     </section>
 
     <!-- 知识问答 -->
-    <section id="quiz" style="padding: 60px 50px; background: white;">
-        <div class="section-title scroll-reveal">
-            <h2>非遗知识问答</h2>
-            <p>测试一下你对非遗文化的了解</p>
+    <section id="quiz" style="padding: 60px 50px; background: var(--paper-color);">
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header" style="background-image: url('assets/images/backgrounds/水墨画背景_2026-04-12T03-08-39.png'); background-color: #8B4513;">
+            <div class="bg-content">
+                <div class="bg-title">非遗知识问答</div>
+                <div class="bg-subtitle">测试一下你对非遗文化的了解</div>
+            </div>
         </div>
 
-        <div id="quiz-container" class="scroll-reveal" style="max-width: 700px; margin: 0 auto; background: var(--bg-light); padding: 40px; border-radius: 15px;">
+        <div id="quiz-container" class="scroll-reveal" style="max-width: 700px; margin: 0 auto; background: var(--bg-light); padding: 40px; border-radius: 2px;">
             <div id="quiz-question" style="font-size: 1.3em; margin-bottom: 25px; color: var(--primary-color); font-weight: bold;"></div>
             <div id="quiz-options" style="display: flex; flex-direction: column; gap: 15px;"></div>
-            <div id="quiz-result" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none;"></div>
+            <div id="quiz-result" style="margin-top: 20px; padding: 15px; border-radius: 2px; display: none;"></div>
             <button id="next-btn" onclick="nextQuestion()" class="btn" style="margin-top: 20px; display: none;">下一题</button>
         </div>
     </section>
@@ -569,29 +603,43 @@
         }
 
         // ==================== 视频功能 ====================
+        const videoSources = {
+            'wamao': 'assets/videos/瓦猫.mp4',
+            'zharan': 'assets/videos/扎染.mp4',
+            'jianzhi': 'assets/videos/剪纸.mp4',
+            'jinbohua': 'assets/videos/金箔画.mp4'
+        };
+
+        const videoTitles = {
+            'wamao': '瓦猫制作技艺',
+            'zharan': '白族扎染工艺',
+            'jianzhi': '剪纸艺术传承',
+            'jinbohua': '金箔画创作'
+        };
+
         function loadVideo(type) {
-            const videoTitles = {
-                'wamao': '瓦猫制作技艺',
-                'zharan': '白族扎染工艺',
-                'jianzhi': '剪纸艺术传承',
-                'jinbohua': '金箔画创作'
-            };
-            
-            const player = document.getElementById('videoPlayer');
-            player.innerHTML = `
-                <div style="text-align: center; padding: 40px;">
-                    <div style="font-size: 3em; margin-bottom: 20px;">🎬</div>
-                    <h3 style="margin-bottom: 15px;">${videoTitles[type]}</h3>
-                    <p style="color: rgba(255,255,255,0.7);">视频功能已就绪</p>
-                    <p style="color: rgba(255,255,255,0.5); font-size: 0.9em; margin-top: 10px;">请将视频文件放入 assets/videos/ 目录</p>
-                </div>
-            `;
-            
+            const video = document.getElementById('mainVideo');
+            const placeholder = document.getElementById('videoPlaceholder');
+
+            // 设置视频源
+            video.src = videoSources[type];
+            video.style.display = 'block';
+            placeholder.style.display = 'none';
+
+            // 加载并播放视频
+            video.load();
+            video.play().catch(function(error) {
+                console.log('自动播放被阻止，请点击播放按钮');
+            });
+
             // 高亮当前选中
             document.querySelectorAll('.video-thumb-card').forEach(card => {
-                card.style.background = 'rgba(255,255,255,0.05)';
+                card.style.background = 'rgba(240,228,204,0.05)';
             });
-            event.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+            event.currentTarget.style.background = 'rgba(240,228,204,0.15)';
+
+            // 滚动到视频区域
+            document.getElementById('videos').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         // ==================== 知识问答功能 ====================
@@ -646,7 +694,7 @@
             document.getElementById('quiz-question').textContent = (currentQuestion + 1) + '. ' + q.question;
 
             const optionsHtml = q.options.map((opt, i) =>
-                `<button onclick="checkAnswer(${i})" style="width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 8px; background: white; font-size: 1em; cursor: pointer; text-align: left; transition: all 0.3s;">${opt}</button>`
+                `<button onclick="checkAnswer(${i})" style="width: 100%; padding: 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; background: rgba(240,228,204,0.6); font-size: 1em; cursor: pointer; text-align: left; transition: all 0.3s;">${opt}</button>`
             ).join('');
 
             document.getElementById('quiz-options').innerHTML = optionsHtml;

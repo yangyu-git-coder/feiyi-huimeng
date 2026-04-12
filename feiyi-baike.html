@@ -8,6 +8,24 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- 加载动画 -->
+    <div class="loading-overlay">
+        <div class="loading-logo">非遗绘梦</div>
+        <div class="loading-ink"></div>
+    </div>
+
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress"></div>
+
+    <!-- 粒子背景 -->
+    <div class="particles-container"></div>
+
+    <!-- 鼠标光效 -->
+    <div class="mouse-glow"></div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" title="切换主题">🌙</button>
+
     <!-- 导航栏 -->
     <nav class="navbar">
         <a href="index.html" class="logo">非遗绘梦 · 云客厅</a>
@@ -18,6 +36,7 @@
             <li><a href="experience.html">互动体验</a></li>
             <li><a href="index.html#register">活动报名</a></li>
             <li><a href="message.html">留言板</a></li>
+            <li><a href="admin.html" class="admin-btn">管理后台</a></li>
         </ul>
     </nav>
 
@@ -28,8 +47,9 @@
 
     <!-- 瓦猫介绍 -->
     <section id="wamao" class="baike-content">
-        <div class="section-title scroll-reveal">
-            <h2>云南瓦猫</h2>
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2VpeTJhVDNqLlNrIQUAcXVuZ3o!.jpeg'); background-color: #D2691E;">
+            <div class="baike-bg-title"><h2>云南瓦猫</h2></div>
         </div>
 
         <div class="scroll-reveal">
@@ -41,12 +61,12 @@
         </div>
 
         <div class="baike-gallery scroll-reveal">
-            <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2VpeTJhVDNqLlNrIQUAcXVuZ3o!.jpeg" alt="瓦猫作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM3NpeTJhWVhaQ3l3IQUAcXVuZ3o!.jpeg" alt="瓦猫作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM3ZDeTJhZjFwMmlzIQUAcXVuZ3o!.jpeg" alt="瓦猫作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+            <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2VpeTJhVDNqLlNrIQUAcXVuZ3o!.jpeg" alt="瓦猫作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM3NpeTJhWVhaQ3l3IQUAcXVuZ3o!.jpeg" alt="瓦猫作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/瓦猫/瓦猫/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM3ZDeTJhZjFwMmlzIQUAcXVuZ3o!.jpeg" alt="瓦猫作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
         </div>
 
-        <div class="scroll-reveal" style="background: var(--bg-light); padding: 30px; border-radius: 10px; border-left: 4px solid var(--accent-color);">
+        <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.4); padding: 30px; border-radius: 2px; border-left: 3px solid var(--gold-color);">
             <h3 style="color: var(--primary-color); margin-bottom: 15px;">瓦猫的文化意义</h3>
             <ul style="list-style: none; padding: 0;">
                 <li style="padding: 8px 0; padding-left: 25px; position: relative;">
@@ -66,7 +86,11 @@
     </section>
 
     <!-- 扎染介绍 -->
-    <section id="zharan" style="background: white; padding: 60px 30px;">
+    <section id="zharan" style="background: rgba(240, 228, 204, 0.5); padding: 60px 30px;">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFBKnlhQXRrVmdZIQUAcXVuZ3o!.jpeg'); background-color: #4169E1;">
+            <div class="baike-bg-title"><h2>白族扎染</h2></div>
+        </div>
         <div class="baike-content">
             <div class="section-title scroll-reveal">
                 <h2>白族扎染</h2>
@@ -81,12 +105,12 @@
             </div>
 
             <div class="baike-gallery scroll-reveal">
-                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFBKnlhQXRrVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFnKnlhR3NCVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFRKnlhTFJNVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFBKnlhQXRrVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFnKnlhR3NCVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/扎染/扎染/NR8AVjViQ2dBeE1EUTVNekV4TURBeVFRKnlhTFJNVmdZIQUAcXVuZ3o!.jpeg" alt="扎染作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
             </div>
 
-            <div class="scroll-reveal" style="background: var(--bg-light); padding: 30px; border-radius: 10px; border-left: 4px solid var(--jade-color);">
+            <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.4); padding: 30px; border-radius: 2px; border-left: 3px solid var(--gold-color);">
                 <h3 style="color: var(--primary-color); margin-bottom: 15px;">扎染的工艺特色</h3>
                 <ul style="list-style: none; padding: 0;">
                     <li style="padding: 8px 0; padding-left: 25px; position: relative;">
@@ -108,6 +132,10 @@
 
     <!-- 剪纸介绍 -->
     <section id="jianzhi" class="baike-content">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg'); background-color: #C41E3A;">
+            <div class="baike-bg-title"><h2>剪纸艺术</h2></div>
+        </div>
         <div class="section-title scroll-reveal">
             <h2>剪纸艺术</h2>
         </div>
@@ -121,14 +149,18 @@
         </div>
 
         <div class="baike-gallery scroll-reveal">
-            <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg" alt="剪纸作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpQQ0VFTm8qdWpFSnchIQUAcXVuZ3o!.jpeg" alt="剪纸作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpQUEVFTm9ySWdIS1EhIQUAcXVuZ3o!.jpeg" alt="剪纸作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+            <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg" alt="剪纸作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpQQ0VFTm8qdWpFSnchIQUAcXVuZ3o!.jpeg" alt="剪纸作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpQUEVFTm9ySWdIS1EhIQUAcXVuZ3o!.jpeg" alt="剪纸作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
         </div>
     </section>
 
     <!-- 年画介绍 -->
-    <section id="niandu" style="background: white; padding: 60px 30px;">
+    <section id="niandu" style="background: rgba(240, 228, 204, 0.5); padding: 60px 30px;">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/年画/微信图片_20260405192210_2177_42.jpg'); background-color: #DAA520;">
+            <div class="baike-bg-title"><h2>年画艺术</h2></div>
+        </div>
         <div class="baike-content">
             <div class="section-title scroll-reveal">
                 <h2>年画艺术</h2>
@@ -143,15 +175,19 @@
             </div>
 
             <div class="baike-gallery scroll-reveal">
-                <img src="assets/images/年画/微信图片_20260405192210_2177_42.jpg" alt="年画作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/年画/微信图片_20260405192211_2178_42.jpg" alt="年画作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/年画/微信图片_20260405192212_2179_42.jpg" alt="年画作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+                <img src="assets/images/年画/微信图片_20260405192210_2177_42.jpg" alt="年画作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/年画/微信图片_20260405192211_2178_42.jpg" alt="年画作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/年画/微信图片_20260405192212_2179_42.jpg" alt="年画作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
             </div>
         </div>
     </section>
 
     <!-- 金箔画介绍 -->
     <section id="jinbohua" class="baike-content">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0dBclFhSkNJeUNBIQUAcXVuZ3o!.jpeg'); background-color: #FFD700;">
+            <div class="baike-bg-title"><h2>金箔画</h2></div>
+        </div>
         <div class="section-title scroll-reveal">
             <h2>金箔画</h2>
         </div>
@@ -165,14 +201,18 @@
         </div>
 
         <div class="baike-gallery scroll-reveal">
-            <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0dBclFhSkNJeUNBIQUAcXVuZ3o!.jpeg" alt="金箔画作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0RRclFhSDJwN3lBIQUAcXVuZ3o!.jpeg" alt="金箔画作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0ZRclFhR1ZyMFNBIQUAcXVuZ3o!.jpeg" alt="金箔画作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+            <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0dBclFhSkNJeUNBIQUAcXVuZ3o!.jpeg" alt="金箔画作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0RRclFhSDJwN3lBIQUAcXVuZ3o!.jpeg" alt="金箔画作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0ZRclFhR1ZyMFNBIQUAcXVuZ3o!.jpeg" alt="金箔画作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
         </div>
     </section>
 
     <!-- 捶草印花介绍 -->
-    <section id="chuicaoyinhua" style="background: white; padding: 60px 30px;">
+    <section id="chuicaoyinhua" style="background: rgba(240, 228, 204, 0.5); padding: 60px 30px;">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/捶草印花/微信图片_20260405192753_2183_42.jpg'); background-color: #90EE90;">
+            <div class="baike-bg-title"><h2>捶草印花</h2></div>
+        </div>
         <div class="baike-content">
             <div class="section-title scroll-reveal">
                 <h2>捶草印花</h2>
@@ -187,14 +227,18 @@
         </div>
 
             <div class="baike-gallery scroll-reveal">
-                <img src="assets/images/捶草印花/微信图片_20260405192753_2183_42.jpg" alt="捶草印花作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/捶草印花/微信图片_20260405192754_2184_42.jpg" alt="捶草印花作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/捶草印花/微信图片_20260405192754_2185_42.jpg" alt="捶草印花作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+                <img src="assets/images/捶草印花/微信图片_20260405192753_2183_42.jpg" alt="捶草印花作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/捶草印花/微信图片_20260405192754_2184_42.jpg" alt="捶草印花作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/捶草印花/微信图片_20260405192754_2185_42.jpg" alt="捶草印花作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
             </div>
     </section>
 
     <!-- 刀画介绍 -->
     <section id="daohua" class="baike-content">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/刀画/微信图片_20260405192750_2181_42.jpg'); background-color: #4682B4;">
+            <div class="baike-bg-title"><h2>刀画</h2></div>
+        </div>
         <div class="section-title scroll-reveal">
             <h2>刀画</h2>
         </div>
@@ -208,14 +252,18 @@
         </div>
 
         <div class="baike-gallery scroll-reveal">
-            <img src="assets/images/刀画/微信图片_20260405192750_2181_42.jpg" alt="刀画作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/刀画/微信图片_20260405192752_2182_42.jpg" alt="刀画作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-            <img src="assets/images/刀画/微信图片_20260405192753_2183_42.jpg" alt="刀画作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+            <img src="assets/images/刀画/微信图片_20260405192750_2181_42.jpg" alt="刀画作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/刀画/微信图片_20260405192752_2182_42.jpg" alt="刀画作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+            <img src="assets/images/刀画/微信图片_20260405192753_2183_42.jpg" alt="刀画作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
         </div>
     </section>
 
     <!-- 拓印介绍 -->
-    <section id="tayin" style="background: white; padding: 60px 30px;">
+    <section id="tayin" style="background: rgba(240, 228, 204, 0.5); padding: 60px 30px;">
+        <!-- 板块背景底图 -->
+        <div class="baike-section-bg" style="background-image: url('assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM25rOFphYUhBdWhzIQUAcXVuZ3o!.jpeg'); background-color: #8B4513;">
+            <div class="baike-bg-title"><h2>拓印技艺</h2></div>
+        </div>
         <div class="baike-content">
             <div class="section-title scroll-reveal">
                 <h2>拓印技艺</h2>
@@ -230,9 +278,9 @@
         </div>
 
             <div class="baike-gallery scroll-reveal">
-                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM25rOFphYUhBdWhzIQUAcXVuZ3o!.jpeg" alt="拓印作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2lVOFphY0dKSUIwIQUAcXVuZ3o!.jpeg" alt="拓印作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
-                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2wwOFphWkpKT1J3IQUAcXVuZ3o!.jpeg" alt="拓印作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 10px;">
+                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM25rOFphYUhBdWhzIQUAcXVuZ3o!.jpeg" alt="拓印作品1" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2lVOFphY0dKSUIwIQUAcXVuZ3o!.jpeg" alt="拓印作品2" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
+                <img src="assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM2wwOFphWkpKT1J3IQUAcXVuZ3o!.jpeg" alt="拓印作品3" style="height: 150px; width: 100%; object-fit: cover; border-radius: 2px;">
             </div>
     </section>
 

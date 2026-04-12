@@ -1,14 +1,39 @@
 /* ========================================
    非遗进社区网站 - JavaScript交互脚本
+   高级动效版本
    ======================================== */
 
 // 等待DOM加载完成
 document.addEventListener('DOMContentLoaded', function() {
+    initLoading();
     initSlider();
     initNavigation();
     initScrollReveal();
     initMessageForm();
+    initParticles();
+    initMouseGlow();
+    initScrollProgress();
+    initThemeToggle();
+    initStatsCounter();
+    initCardEffects();
+    initRippleEffect();
+    initParallax();
 });
+
+/* 加载动画 */
+function initLoading() {
+    const overlay = document.querySelector('.loading-overlay');
+    if (overlay) {
+        // 页面完全加载后隐藏加载动画
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                overlay.classList.add('hidden');
+                // 启用页面过渡
+                document.body.classList.add('page-transition');
+            }, 800);
+        });
+    }
+}
 
 /* 轮播图功能 */
 function initSlider() {
@@ -329,3 +354,306 @@ function initBackToTop() {
 
 // 初始化返回顶部
 document.addEventListener('DOMContentLoaded', initBackToTop);
+
+/* ========================================
+   高级动效功能
+   ======================================== */
+
+/* 粒子背景效果 */
+function initParticles() {
+    const container = document.querySelector('.particles-container');
+    if (!container) return;
+
+    // 创建粒子
+    for (let i = 0; i < 30; i++) {
+        createParticle(container);
+    }
+}
+
+function createParticle(container) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+
+    // 随机位置和大小
+    const size = Math.random() * 6 + 2;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    particle.style.animationDelay = Math.random() * 10 + 's';
+
+    container.appendChild(particle);
+}
+
+/* 鼠标跟随光效 */
+function initMouseGlow() {
+    const glow = document.querySelector('.mouse-glow');
+    if (!glow) return;
+
+    let mouseX = 0, mouseY = 0;
+    let glowX = 0, glowY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    // 平滑跟随
+    function animateGlow() {
+        glowX += (mouseX - glowX) * 0.1;
+        glowY += (mouseY - glowY) * 0.1;
+
+        glow.style.left = glowX + 'px';
+        glow.style.top = glowY + 'px';
+
+        requestAnimationFrame(animateGlow);
+    }
+    animateGlow();
+}
+
+/* 滚动进度条 */
+function initScrollProgress() {
+    const progressBar = document.querySelector('.scroll-progress');
+    if (!progressBar) return;
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = scrollPercent + '%';
+    });
+}
+
+/* 暗黑模式切换 */
+function initThemeToggle() {
+    const toggle = document.querySelector('.theme-toggle');
+    if (!toggle) return;
+
+    // 读取保存的主题
+    const savedTheme = localStorage.getItem('feiyiTheme');
+    if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        toggle.textContent = '☀️';
+    }
+
+    toggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+
+        if (currentTheme === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('feiyiTheme', 'light');
+            toggle.textContent = '🌙';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('feiyiTheme', 'dark');
+            toggle.textContent = '☀️';
+        }
+    });
+}
+
+/* 数据统计计数器 */
+function initStatsCounter() {
+    const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+
+    if (statNumbers.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(num => observer.observe(num));
+}
+
+function animateCounter(element) {
+    const target = parseInt(element.dataset.target);
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+
+    function updateCounter() {
+        current += step;
+        if (current < target) {
+            element.textContent = Math.floor(current);
+            requestAnimationFrame(updateCounter);
+        } else {
+            element.textContent = target;
+        }
+    }
+
+    updateCounter();
+}
+
+/* 卡片高级效果 */
+function initCardEffects() {
+    const cards = document.querySelectorAll('.feiyi-card');
+
+    cards.forEach(card => {
+        // 创建光晕元素
+        const glow = document.createElement('div');
+        glow.className = 'card-glow';
+        card.appendChild(glow);
+
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // 更新光晕位置
+            glow.style.left = x - 50 + 'px';
+            glow.style.top = y - 50 + 'px';
+
+            // 3D倾斜效果
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+            glow.style.opacity = '0';
+        });
+
+        card.addEventListener('mouseenter', () => {
+            glow.style.opacity = '1';
+        });
+    });
+}
+
+/* 涟漪点击效果 */
+function initRippleEffect() {
+    const buttons = document.querySelectorAll('.btn, .theme-toggle');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+            ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+
+            this.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+}
+
+/* 视差滚动效果 */
+function initParallax() {
+    const parallaxElements = document.querySelectorAll('.parallax-element');
+
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+
+        parallaxElements.forEach(el => {
+            const speed = el.dataset.speed || 0.5;
+            const yPos = -(scrollY * speed);
+            el.style.transform = `translateY(${yPos}px)`;
+        });
+    });
+}
+
+/* 打字机效果 */
+function typeWriter(element, text, speed = 100) {
+    let i = 0;
+    element.innerHTML = '';
+
+    function type() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+
+    type();
+}
+
+/* 平滑滚动增强 */
+function smoothScrollTo(target, duration = 1000) {
+    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+    const startPosition = window.pageYOffset;
+    const distance = targetPosition - startPosition;
+    let startTime = null;
+
+    function animation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const run = easeInOutCubic(timeElapsed, startPosition, distance, duration);
+        window.scrollTo(0, run);
+        if (timeElapsed < duration) requestAnimationFrame(animation);
+    }
+
+    function easeInOutCubic(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t * t + b;
+        t -= 2;
+        return c / 2 * (t * t * t + 2) + b;
+    }
+
+    requestAnimationFrame(animation);
+}
+
+/* 图片懒加载增强 */
+function initAdvancedLazyLoad() {
+    const images = document.querySelectorAll('img[data-src]');
+
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+
+                // 创建渐入效果
+                img.style.opacity = '0';
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+
+                img.onload = () => {
+                    img.style.transition = 'opacity 0.5s ease';
+                    img.style.opacity = '1';
+                };
+
+                observer.unobserve(img);
+            }
+        });
+    }, { rootMargin: '50px' });
+
+    images.forEach(img => imageObserver.observe(img));
+}
+
+/* 防抖函数 */
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+/* 节流函数 */
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}

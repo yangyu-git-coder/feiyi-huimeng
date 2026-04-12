@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 非遗绘梦</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 50px;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 12px 25px;
+            background: rgba(240, 228, 204, 0.6);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            color: var(--primary-color);
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        .admin-tab:hover, .admin-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        .data-card {
+            background: rgba(240, 228, 204, 0.6);
+            border-radius: 2px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 15px rgba(107, 58, 42, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .data-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .data-card h3 .count {
+            background: var(--accent-color);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 2px;
+            font-size: 0.8em;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .data-table th {
+            background: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .data-table tr:hover {
+            background: var(--bg-light);
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+        .btn-danger {
+            background: var(--accent-color);
+        }
+        .btn-success {
+            background: var(--jade-color);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(240, 228, 204, 0.8);
+            padding: 25px;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(107, 58, 42, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .stat-card .number {
+            font-size: 2.5em;
+            color: var(--gold-color);
+            font-weight: bold;
+        }
+        .stat-card .label {
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 2px;
+            font-size: 1em;
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 2px;
+            font-size: 0.85em;
+            margin: 2px;
+        }
+        .tag-wamao { background: #D2691E; color: white; }
+        .tag-zharan { background: #4169E1; color: white; }
+        .tag-jianzhi { background: #C41E3A; color: white; }
+        .tag-nianhua { background: #DAA520; color: white; }
+        .tag-jinbohua { background: #FFD700; color: #8B4513; }
+        .tag-chuicaoyinhua { background: #90EE90; color: #2E8B57; }
+        .tag-daohua { background: #4682B4; color: white; }
+        .tag-tayin { background: #8B4513; color: white; }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">非遗绘梦 · 管理后台</a>
+        <ul class="nav-links">
+            <li><a href="index.html">返回网站</a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-container">
+        <!-- 统计卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number" id="totalActivity">0</div>
+                <div class="label">活动报名总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalVolunteer">0</div>
+                <div class="label">志愿者报名总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalMessage">0</div>
+                <div class="label">留言总数</div>
+            </div>
+        </div>
+
+        <!-- 功能标签 -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="showTab('activity')">活动报名</button>
+            <button class="admin-tab" onclick="showTab('volunteer')">志愿者报名</button>
+            <button class="admin-tab" onclick="showTab('message')">留言板</button>
+        </div>
+
+        <!-- 搜索和操作 -->
+        <div class="action-buttons" style="margin-bottom: 20px;">
+            <button class="btn btn-success btn-sm" onclick="exportData('current')">📥 导出当前数据</button>
+            <button class="btn btn-sm" onclick="exportData('all')">📦 导出全部数据</button>
+            <button class="btn btn-danger btn-sm" onclick="clearData()" style="margin-left: auto;">🗑️ 清空数据</button>
+        </div>
+
+        <!-- 活动报名数据 -->
+        <div id="activityTab" class="data-card">
+            <h3>活动报名列表 <span class="count" id="activityCount">0</span></h3>
+            <div class="search-box">
+                <input type="text" id="activitySearch" placeholder="搜索姓名或手机号..." onkeyup="searchData('activity')">
+            </div>
+            <div id="activityList">
+                <div class="no-data">暂无报名数据</div>
+            </div>
+        </div>
+
+        <!-- 志愿者报名数据 -->
+        <div id="volunteerTab" class="data-card" style="display: none;">
+            <h3>志愿者报名列表 <span class="count" id="volunteerCount">0</span></h3>
+            <div class="search-box">
+                <input type="text" id="volunteerSearch" placeholder="搜索姓名或手机号..." onkeyup="searchData('volunteer')">
+            </div>
+            <div id="volunteerList">
+                <div class="no-data">暂无报名数据</div>
+            </div>
+        </div>
+
+        <!-- 留言数据 -->
+        <div id="messageTab" class="data-card" style="display: none;">
+            <h3>留言列表 <span class="count" id="messageCount">0</span></h3>
+            <div class="search-box">
+                <input type="text" id="messageSearch" placeholder="搜索姓名或内容..." onkeyup="searchData('message')">
+            </div>
+            <div id="messageList">
+                <div class="no-data">暂无留言数据</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 活动名称映射
+        const activityNames = {
+            'wamao': '瓦猫制作体验',
+            'zharan': '扎染技艺学习',
+            'jianzhi': '剪纸艺术体验',
+            'nianhua': '年画印制体验',
+            'jinbohua': '金箔画创作',
+            'chuicaoyinhua': '捶草印花体验',
+            'daohua': '刀画艺术体验',
+            'tayin': '拓印技艺学习'
+        };
+
+        // 身份映射
+        const identityNames = {
+            'student': '在校学生',
+            'college': '大学生',
+            'worker': '上班族',
+            'freelancer': '自由职业',
+            'retired': '退休人士',
+            'other': '其他'
+        };
+
+        // 时间映射
+        const timeNames = {
+            'weekday': '工作日',
+            'weekend': '周末',
+            'both': '工作日和周末均可',
+            'flexible': '时间灵活'
+        };
+
+        // 兴趣映射
+        const interestNames = {
+            'activity': '活动协助',
+            'promotion': '宣传推广',
+            'photography': '摄影记录',
+            'teaching': '技艺教学',
+            'other': '其他'
+        };
+
+        // 切换标签
+        function showTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.data-card').forEach(c => c.style.display = 'none');
+
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').style.display = 'block';
+        }
+
+        // 加载数据
+        function loadData() {
+            // 活动报名
+            const activityData = JSON.parse(localStorage.getItem('feiyiActivityReg') || '[]');
+            document.getElementById('totalActivity').textContent = activityData.length;
+            document.getElementById('activityCount').textContent = activityData.length;
+            renderActivityList(activityData);
+
+            // 志愿者报名
+            const volunteerData = JSON.parse(localStorage.getItem('feiyiVolunteerReg') || '[]');
+            document.getElementById('totalVolunteer').textContent = volunteerData.length;
+            document.getElementById('volunteerCount').textContent = volunteerData.length;
+            renderVolunteerList(volunteerData);
+
+            // 留言
+            const messageData = JSON.parse(localStorage.getItem('feiyiMessages') || '[]');
+            document.getElementById('totalMessage').textContent = messageData.length;
+            document.getElementById('messageCount').textContent = messageData.length;
+            renderMessageList(messageData);
+        }
+
+        // 渲染活动报名列表
+        function renderActivityList(data) {
+            const container = document.getElementById('activityList');
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="no-data">暂无报名数据</div>';
+                return;
+            }
+
+            let html = `<table class="data-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>姓名</th>
+                        <th>联系电话</th>
+                        <th>活动项目</th>
+                        <th>人数</th>
+                        <th>备注</th>
+                        <th>报名时间</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            data.forEach((item, index) => {
+                const tagClass = 'tag-' + item.activity;
+                html += `<tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.phone}</td>
+                    <td><span class="tag ${tagClass}">${activityNames[item.activity] || item.activity}</span></td>
+                    <td>${item.number}人</td>
+                    <td>${item.remark || '-'}</td>
+                    <td>${item.time}</td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // 渲染志愿者报名列表
+        function renderVolunteerList(data) {
+            const container = document.getElementById('volunteerList');
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="no-data">暂无报名数据</div>';
+                return;
+            }
+
+            let html = `<table class="data-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>姓名</th>
+                        <th>联系电话</th>
+                        <th>邮箱</th>
+                        <th>身份</th>
+                        <th>服务兴趣</th>
+                        <th>可参与时间</th>
+                        <th>报名时间</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            data.forEach((item, index) => {
+                const interests = (item.interests || []).map(i => interestNames[i] || i).join('、');
+                html += `<tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.phone}</td>
+                    <td>${item.email || '-'}</td>
+                    <td>${identityNames[item.identity] || item.identity}</td>
+                    <td>${interests || '-'}</td>
+                    <td>${timeNames[item.time] || item.time || '-'}</td>
+                    <td>${item.regTime}</td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // 渲染留言列表
+        function renderMessageList(data) {
+            const container = document.getElementById('messageList');
+
+            if (data.length === 0) {
+                container.innerHTML = '<div class="no-data">暂无留言数据</div>';
+                return;
+            }
+
+            let html = `<table class="data-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>姓名</th>
+                        <th>留言内容</th>
+                        <th>留言时间</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            data.forEach((item, index) => {
+                html += `<tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td style="max-width: 400px;">${item.content}</td>
+                    <td>${item.time}</td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // 搜索功能
+        function searchData(type) {
+            const searchInput = document.getElementById(type + 'Search');
+            const keyword = searchInput.value.toLowerCase();
+
+            let data;
+            if (type === 'activity') {
+                data = JSON.parse(localStorage.getItem('feiyiActivityReg') || '[]');
+                data = data.filter(item =>
+                    item.name.toLowerCase().includes(keyword) ||
+                    item.phone.includes(keyword)
+                );
+                renderActivityList(data);
+            } else if (type === 'volunteer') {
+                data = JSON.parse(localStorage.getItem('feiyiVolunteerReg') || '[]');
+                data = data.filter(item =>
+                    item.name.toLowerCase().includes(keyword) ||
+                    item.phone.includes(keyword)
+                );
+                renderVolunteerList(data);
+            } else if (type === 'message') {
+                data = JSON.parse(localStorage.getItem('feiyiMessages') || '[]');
+                data = data.filter(item =>
+                    item.name.toLowerCase().includes(keyword) ||
+                    item.content.toLowerCase().includes(keyword)
+                );
+                renderMessageList(data);
+            }
+        }
+
+        // 导出数据
+        function exportData(type) {
+            let exportObj = {};
+
+            if (type === 'current') {
+                const activeTab = document.querySelector('.admin-tab.active').textContent;
+                if (activeTab.includes('活动')) {
+                    exportObj = {
+                        type: '活动报名',
+                        data: JSON.parse(localStorage.getItem('feiyiActivityReg') || '[]')
+                    };
+                } else if (activeTab.includes('志愿者')) {
+                    exportObj = {
+                        type: '志愿者报名',
+                        data: JSON.parse(localStorage.getItem('feiyiVolunteerReg') || '[]')
+                    };
+                } else {
+                    exportObj = {
+                        type: '留言',
+                        data: JSON.parse(localStorage.getItem('feiyiMessages') || '[]')
+                    };
+                }
+            } else {
+                exportObj = {
+                    type: '全部数据',
+                    exportTime: new Date().toLocaleString('zh-CN'),
+                    data: {
+                        activity: JSON.parse(localStorage.getItem('feiyiActivityReg') || '[]'),
+                        volunteer: JSON.parse(localStorage.getItem('feiyiVolunteerReg') || '[]'),
+                        message: JSON.parse(localStorage.getItem('feiyiMessages') || '[]')
+                    }
+                };
+            }
+
+            // 创建下载
+            const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `非遗绘梦_${exportObj.type}_${new Date().toLocaleDateString('zh-CN').replace(/\//g, '-')}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // 清空数据
+        function clearData() {
+            if (confirm('确定要清空所有数据吗？此操作不可恢复！')) {
+                const type = prompt('请输入要清空的数据类型：\n1. activity - 活动报名\n2. volunteer - 志愿者报名\n3. message - 留言\n4. all - 全部');
+
+                if (type === 'activity') {
+                    localStorage.removeItem('feiyiActivityReg');
+                } else if (type === 'volunteer') {
+                    localStorage.removeItem('feiyiVolunteerReg');
+                } else if (type === 'message') {
+                    localStorage.removeItem('feiyiMessages');
+                } else if (type === 'all') {
+                    localStorage.removeItem('feiyiActivityReg');
+                    localStorage.removeItem('feiyiVolunteerReg');
+                    localStorage.removeItem('feiyiMessages');
+                } else {
+                    return;
+                }
+
+                loadData();
+                alert('数据已清空');
+            }
+        }
+
+        // 页面加载时读取数据
+        loadData();
+    </script>
+</body>
+</html>

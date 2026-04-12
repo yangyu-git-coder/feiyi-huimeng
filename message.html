@@ -8,6 +8,24 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- 加载动画 -->
+    <div class="loading-overlay">
+        <div class="loading-logo">非遗绘梦</div>
+        <div class="loading-ink"></div>
+    </div>
+
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress"></div>
+
+    <!-- 粒子背景 -->
+    <div class="particles-container"></div>
+
+    <!-- 鼠标光效 -->
+    <div class="mouse-glow"></div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" title="切换主题">🌙</button>
+
     <!-- 导航栏 -->
     <nav class="navbar">
         <a href="index.html" class="logo">非遗绘梦 · 云客厅</a>
@@ -18,6 +36,7 @@
             <li><a href="experience.html">互动体验</a></li>
             <li><a href="index.html#register">活动报名</a></li>
             <li><a href="message.html">留言板</a></li>
+            <li><a href="admin.html" class="admin-btn">管理后台</a></li>
         </ul>
     </nav>
 
@@ -28,9 +47,12 @@
 
     <!-- 留言表单 -->
     <section class="message-section">
-        <div class="section-title scroll-reveal">
-            <h2>分享你的想法</h2>
-            <p>你的每一条留言都是对非遗传承的支持</p>
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header" style="background-image: url('assets/images/backgrounds/水墨画背景_2026-04-12T03-08-39.png'); background-color: #8B4513;">
+            <div class="bg-content">
+                <div class="bg-title">分享你的想法</div>
+                <div class="bg-subtitle">你的每一条留言都是对非遗传承的支持</div>
+            </div>
         </div>
 
         <form id="messageForm" class="message-form scroll-reveal">
@@ -63,7 +85,7 @@
             <div class="message-item scroll-reveal">
                 <div class="message-header">
                     <span class="message-author">张女士</span>
-                    <span class="message-time">2024-03-15 14:30</span>
+                    <span class="message-time">2025-12-20 14:30</span>
                 </div>
                 <div class="message-content">参加了瓦猫制作活动，太有意思了！第一次亲手捏瓦猫，虽然有点丑但是很有成就感。希望社区能多举办这样的活动！</div>
             </div>
@@ -71,7 +93,7 @@
             <div class="message-item scroll-reveal">
                 <div class="message-header">
                     <span class="message-author">李先生</span>
-                    <span class="message-time">2024-03-10 09:15</span>
+                    <span class="message-time">2025-10-15 09:15</span>
                 </div>
                 <div class="message-content">带孩子参加了扎染活动，孩子玩得很开心，也学到了很多传统文化知识。这种寓教于乐的方式非常好，支持！</div>
             </div>
@@ -79,7 +101,7 @@
             <div class="message-item scroll-reveal">
                 <div class="message-header">
                     <span class="message-author">王同学</span>
-                    <span class="message-time">2024-03-05 16:45</span>
+                    <span class="message-time">2025-11-28 16:45</span>
                 </div>
                 <div class="message-content">作为大学生，以前对非遗了解不多，通过这个网站和活动，我深深被传统手工艺的魅力吸引了。希望能加入志愿者团队！</div>
             </div>
@@ -87,7 +109,7 @@
             <div class="message-item scroll-reveal">
                 <div class="message-header">
                     <span class="message-author">陈阿姨</span>
-                    <span class="message-time">2024-02-28 11:20</span>
+                    <span class="message-time">2025-06-25 11:20</span>
                 </div>
                 <div class="message-content">小时候看我奶奶剪纸，没想到现在还能在社区里学到。感谢传承人们的付出，让我们这些老一辈的记忆得以延续。</div>
             </div>
@@ -96,25 +118,28 @@
 
     <!-- 联系方式 -->
     <section style="background: var(--bg-light); padding: 60px 50px;">
-        <div class="section-title scroll-reveal">
-            <h2>联系我们</h2>
-            <p>欢迎与我们取得联系</p>
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-jade" style="background-image: url('assets/images/拓印/致远社区拓印活动/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM25rOFphYUhBdWhzIQUAcXVuZ3o!.jpeg'); background-color: #00A86B;">
+            <div class="bg-content">
+                <div class="bg-title">联系我们</div>
+                <div class="bg-subtitle">欢迎与我们取得联系</div>
+            </div>
         </div>
 
         <div style="max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
-            <div class="scroll-reveal" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.5); padding: 30px; border-radius: 2px; text-align: center; box-shadow: 0 5px 15px rgba(107,58,42,0.08); border: 1px solid rgba(201, 168, 76, 0.15);">
                 <div style="font-size: 2.5em; margin-bottom: 15px;">📍</div>
                 <h3 style="color: var(--primary-color); margin-bottom: 10px;">活动地点</h3>
                 <p>云南省昆明市呈贡区致远社区文化中心</p>
             </div>
 
-            <div class="scroll-reveal" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.5); padding: 30px; border-radius: 2px; text-align: center; box-shadow: 0 5px 15px rgba(107,58,42,0.08); border: 1px solid rgba(201, 168, 76, 0.15);">
                 <div style="font-size: 2.5em; margin-bottom: 15px;">📧</div>
                 <h3 style="color: var(--primary-color); margin-bottom: 10px;">电子邮箱</h3>
                 <p>1394076724@qq.com</p>
             </div>
 
-            <div class="scroll-reveal" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+            <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.5); padding: 30px; border-radius: 2px; text-align: center; box-shadow: 0 5px 15px rgba(107,58,42,0.08); border: 1px solid rgba(201, 168, 76, 0.15);">
                 <div style="font-size: 2.5em; margin-bottom: 15px;">📱</div>
                 <h3 style="color: var(--primary-color); margin-bottom: 10px;">微信公众号</h3>
                 <p style="color: var(--text-light);">扫码关注获取最新活动信息</p>
@@ -123,13 +148,107 @@
     </section>
 
     <!-- 志愿者报名 -->
-    <section style="background: linear-gradient(135deg, var(--accent-color), #E74C3C); padding: 60px 50px; color: white; text-align: center;">
-        <div class="scroll-reveal">
-            <h2 style="font-size: 2em; margin-bottom: 20px; font-family: 'STXingkai', '华文行楷', cursive;">成为非遗传承志愿者</h2>
-            <p style="max-width: 600px; margin: 0 auto 30px; font-size: 1.1em;">我们正在招募热爱传统文化的志愿者，一起推动非遗进社区活动。无论你是学生、上班族还是退休人士，只要热爱非遗，我们都欢迎你的加入！</p>
-            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="#" class="btn" style="background: white; color: var(--accent-color);" onclick="alert('报名功能即将上线！'); return false;">立即报名</a>
-                <a href="community.html" class="btn" style="background: transparent; border: 2px solid white;">了解更多</a>
+    <section id="volunteer" style="background: linear-gradient(135deg, var(--accent-color), #E74C3C); padding: 60px 50px; color: white;">
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-red" style="background-image: url('assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg'); background-color: #C41E3A;">
+            <div class="bg-content">
+                <div class="bg-title">成为非遗传承志愿者</div>
+                <div class="bg-subtitle">我们正在招募热爱传统文化的志愿者，一起推动非遗进社区活动</div>
+            </div>
+        </div>
+
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.95); border-radius: 2px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+                <form id="volunteerForm">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                        <div>
+                            <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">姓名 *</label>
+                            <input type="text" id="volName" required style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; box-sizing: border-box;" placeholder="请输入您的姓名">
+                        </div>
+                        <div>
+                            <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">联系电话 *</label>
+                            <input type="tel" id="volPhone" required style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; box-sizing: border-box;" placeholder="请输入联系电话">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">电子邮箱</label>
+                        <input type="email" id="volEmail" style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; box-sizing: border-box;" placeholder="请输入电子邮箱（选填）">
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">您的身份 *</label>
+                        <select id="volIdentity" required style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; background: rgba(240, 228, 204, 0.6); box-sizing: border-box;">
+                            <option value="">请选择您的身份</option>
+                            <option value="student">在校学生</option>
+                            <option value="college">大学生</option>
+                            <option value="worker">上班族</option>
+                            <option value="freelancer">自由职业</option>
+                            <option value="retired">退休人士</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">感兴趣的志愿服务 *</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="volInterest" value="activity" style="margin-right: 6px;"> 活动协助
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="volInterest" value="promotion" style="margin-right: 6px;"> 宣传推广
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="volInterest" value="photography" style="margin-right: 6px;"> 摄影记录
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="volInterest" value="teaching" style="margin-right: 6px;"> 技艺教学
+                            </label>
+                            <label style="display: flex; align-items: center; cursor: pointer;">
+                                <input type="checkbox" name="volInterest" value="other" style="margin-right: 6px;"> 其他
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">可参与时间段</label>
+                        <select id="volTime" style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; background: rgba(240, 228, 204, 0.6); box-sizing: border-box;">
+                            <option value="">请选择可参与时间</option>
+                            <option value="weekday">工作日</option>
+                            <option value="weekend">周末</option>
+                            <option value="both">工作日和周末均可</option>
+                            <option value="flexible">时间灵活</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">个人简介</label>
+                        <textarea id="volIntro" rows="3" style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; resize: vertical; box-sizing: border-box;" placeholder="简单介绍一下自己，以及为什么想成为志愿者..."></textarea>
+                    </div>
+
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button type="submit" class="btn" style="background: linear-gradient(135deg, var(--accent-color), #E74C3C); color: white; padding: 15px 50px; font-size: 1.1em; border: none; cursor: pointer;">提交报名</button>
+                    </div>
+                </form>
+
+                <div id="volunteerSuccess" style="display: none; text-align: center; padding: 40px;">
+                    <div style="font-size: 4em; color: var(--jade-color);">✓</div>
+                    <h3 style="color: var(--primary-color); margin: 20px 0 10px;">报名成功！</h3>
+                    <p style="color: var(--text-light);">感谢您愿意成为非遗传承志愿者！我们会尽快与您联系。</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.1); padding: 25px; border-radius: 2px; text-align: center;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🎁</div>
+                    <h4 style="margin-bottom: 8px;">志愿者福利</h4>
+                    <p style="font-size: 0.9em; opacity: 0.9;">非遗体验活动优先参与<br>志愿服务证书<br>传承人面对面交流</p>
+                </div>
+                <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.1); padding: 25px; border-radius: 2px; text-align: center;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">⏰</div>
+                    <h4 style="margin-bottom: 8px;">服务时间</h4>
+                    <p style="font-size: 0.9em; opacity: 0.9;">每周至少2小时<br>灵活安排时间</p>
+                </div>
             </div>
         </div>
     </section>
@@ -154,5 +273,45 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script>
+        // 志愿者报名表单处理
+        document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 获取表单数据
+            const formData = {
+                name: document.getElementById('volName').value,
+                phone: document.getElementById('volPhone').value,
+                email: document.getElementById('volEmail').value,
+                identity: document.getElementById('volIdentity').value,
+                interests: Array.from(document.querySelectorAll('input[name="volInterest"]:checked')).map(cb => cb.value),
+                time: document.getElementById('volTime').value,
+                intro: document.getElementById('volIntro').value,
+                regTime: new Date().toLocaleString('zh-CN')
+            };
+
+            // 验证数据
+            if (!formData.name || !formData.phone || !formData.identity) {
+                alert('请填写必填项！');
+                return;
+            }
+
+            // 验证手机号格式
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!phoneRegex.test(formData.phone)) {
+                alert('请输入正确的手机号码！');
+                return;
+            }
+
+            // 保存到localStorage
+            let registrations = JSON.parse(localStorage.getItem('feiyiVolunteerReg') || '[]');
+            registrations.unshift(formData);
+            localStorage.setItem('feiyiVolunteerReg', JSON.stringify(registrations));
+
+            // 隐藏表单，显示成功提示
+            document.getElementById('volunteerForm').style.display = 'none';
+            document.getElementById('volunteerSuccess').style.display = 'block';
+        });
+    </script>
 </body>
 </html>

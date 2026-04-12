@@ -1,19 +1,21 @@
 /* ========================================
-   非遗进社区网站 - 中国传统风格样式
+   非遗进社区网站 - 古风主题样式
    ======================================== */
 
-/* CSS变量 - 传统中国风配色 */
+/* CSS变量 - 古风配色 */
 :root {
-    --primary-color: #8B4513;      /* 赭石色 */
-    --secondary-color: #D2691E;    /* 巧克力色 */
-    --accent-color: #C41E3A;       /* 中国红 */
-    --gold-color: #DAA520;         /* 金色 */
-    --ink-color: #2C2C2C;          /* 墨色 */
-    --paper-color: #F5F5DC;        /* 宣纸色 */
-    --jade-color: #00A86B;         /* 翡翠绿 */
-    --bg-light: #FDF5E6;           /* 浅古纸色 */
-    --text-dark: #333333;
-    --text-light: #666666;
+    --primary-color: #6B3A2A;      /* 深赭石 */
+    --secondary-color: #8B5E3C;    /* 浅赭石 */
+    --accent-color: #B22222;       /* 绛红 */
+    --gold-color: #C9A84C;         /* 古金 */
+    --ink-color: #1E1E1E;          /* 浓墨 */
+    --paper-color: #F0E4CC;        /* 古宣纸 */
+    --jade-color: #3B7A57;         /* 古玉绿 */
+    --bg-light: #EDE0C8;           /* 陈纸色 */
+    --text-dark: #3C2415;          /* 深褐字 */
+    --text-light: #7A6052;         /* 浅褐字 */
+    --border-color: #C9A84C;       /* 古金边框 */
+    --ink-wash: rgba(30, 30, 30, 0.06); /* 水墨晕染 */
 }
 
 /* 重置样式 */
@@ -28,10 +30,13 @@ html {
 }
 
 body {
-    font-family: "Microsoft YaHei", "微软雅黑", "STSong", "华文宋体", serif;
+    font-family: "STSong", "华文宋体", "SimSun", "宋体", "FangSong", "仿宋", serif;
     background-color: var(--bg-light);
     color: var(--text-dark);
     line-height: 1.8;
+    background-image:
+        /* 宣纸纹理 */
+        url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
 /* 水墨装饰背景 */
@@ -43,51 +48,57 @@ body::before {
     width: 100%;
     height: 100%;
     background:
-        radial-gradient(ellipse at 20% 20%, rgba(139, 69, 19, 0.03) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(0, 168, 107, 0.03) 0%, transparent 50%);
+        radial-gradient(ellipse at 10% 10%, rgba(107, 58, 42, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 90%, rgba(59, 122, 87, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 40%);
     pointer-events: none;
     z-index: -1;
 }
 
-/* 导航栏样式 */
+/* ========================================
+   导航栏 - 古风卷轴式
+   ======================================== */
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    padding: 15px 50px;
+    background: linear-gradient(135deg, var(--ink-color), #2a1f17);
+    padding: 12px 50px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.4);
+    border-bottom: 2px solid var(--gold-color);
 }
 
 .logo {
-    font-size: 1.8em;
+    font-size: 2em;
     font-weight: bold;
     color: var(--gold-color);
     text-decoration: none;
-    font-family: "STXingkai", "华文行楷", cursive;
-    letter-spacing: 4px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    letter-spacing: 6px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5), 0 0 20px rgba(201, 168, 76, 0.3);
 }
 
 .nav-links {
     display: flex;
     list-style: none;
-    gap: 30px;
+    gap: 25px;
 }
 
 .nav-links a {
     color: var(--paper-color);
     text-decoration: none;
-    font-size: 1.1em;
-    padding: 8px 15px;
-    border-radius: 4px;
+    font-size: 1.05em;
+    padding: 8px 16px;
+    border-radius: 2px;
     transition: all 0.3s ease;
     position: relative;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 2px;
 }
 
 .nav-links a::after {
@@ -97,20 +108,46 @@ body::before {
     left: 50%;
     width: 0;
     height: 2px;
-    background: var(--gold-color);
+    background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
     transition: all 0.3s ease;
     transform: translateX(-50%);
 }
 
 .nav-links a:hover::after {
-    width: 80%;
+    width: 100%;
 }
 
 .nav-links a:hover {
     color: var(--gold-color);
+    text-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
 }
 
-/* 轮播图样式 */
+/* 管理后台按钮样式 */
+.nav-links .admin-btn {
+    background: linear-gradient(135deg, var(--accent-color), #8B1A1A);
+    color: var(--paper-color) !important;
+    padding: 6px 20px;
+    border-radius: 2px;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(178, 34, 34, 0.4);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+.nav-links .admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(178, 34, 34, 0.6);
+    color: var(--gold-color) !important;
+}
+
+.nav-links .admin-btn::after {
+    display: none;
+}
+
+/* ========================================
+   轮播图 - 水墨卷轴风
+   ======================================== */
 .hero-slider {
     height: 100vh;
     position: relative;
@@ -122,7 +159,7 @@ body::before {
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 1.2s ease-in-out;
     background-size: cover;
     background-position: center;
 }
@@ -138,7 +175,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+    background: linear-gradient(to bottom, rgba(30,30,30,0.15), rgba(30,30,30,0.55));
 }
 
 .slide-content {
@@ -150,18 +187,21 @@ body::before {
 }
 
 .slide-content h1 {
-    font-size: 3.5em;
-    font-family: "STXingkai", "华文行楷", cursive;
+    font-size: 3.8em;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
     margin-bottom: 20px;
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 168, 76, 0.2);
     animation: fadeInUp 1s ease;
+    letter-spacing: 8px;
 }
 
 .slide-content p {
     font-size: 1.3em;
     max-width: 600px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
     animation: fadeInUp 1s ease 0.3s both;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 2px;
 }
 
 /* 轮播控制 */
@@ -179,7 +219,7 @@ body::before {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(240, 228, 204, 0.5);
     cursor: pointer;
     transition: all 0.3s ease;
     border: 2px solid transparent;
@@ -187,11 +227,14 @@ body::before {
 
 .slider-dot.active {
     background: var(--gold-color);
-    border-color: white;
+    border-color: var(--paper-color);
     transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(201, 168, 76, 0.6);
 }
 
-/* 区块标题样式 */
+/* ========================================
+   区块标题 - 古风印章式
+   ======================================== */
 .section-title {
     text-align: center;
     padding: 60px 20px 40px;
@@ -200,15 +243,16 @@ body::before {
 .section-title h2 {
     font-size: 2.5em;
     color: var(--primary-color);
-    font-family: "STXingkai", "华文行楷", cursive;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
     position: relative;
     display: inline-block;
-    padding: 0 30px;
+    padding: 0 40px;
+    letter-spacing: 6px;
 }
 
 .section-title h2::before,
 .section-title h2::after {
-    content: "◆";
+    content: "◇";
     color: var(--gold-color);
     font-size: 0.5em;
     position: absolute;
@@ -217,23 +261,29 @@ body::before {
 }
 
 .section-title h2::before {
-    left: -10px;
+    left: 0;
 }
 
 .section-title h2::after {
-    right: -10px;
+    right: 0;
 }
 
 .section-title p {
     color: var(--text-light);
     margin-top: 15px;
     font-size: 1.1em;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 2px;
 }
 
-/* 非遗项目卡片 */
+/* ========================================
+   非遗项目卡片 - 古风书卷式
+   ======================================== */
 .feiyi-section {
     padding: 40px 50px;
-    background: white;
+    background: var(--paper-color);
+    border-top: 1px solid rgba(201, 168, 76, 0.2);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
 }
 
 .feiyi-grid {
@@ -246,16 +296,19 @@ body::before {
 
 .feiyi-card {
     background: var(--bg-light);
-    border-radius: 15px;
+    border-radius: 2px;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(107, 58, 42, 0.12);
     transition: all 0.4s ease;
     cursor: pointer;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    position: relative;
 }
 
 .feiyi-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(139, 69, 19, 0.2);
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(107, 58, 42, 0.2);
+    border-color: var(--gold-color);
 }
 
 .feiyi-card-image {
@@ -272,18 +325,20 @@ body::before {
     left: 0;
     width: 100%;
     height: 50%;
-    background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+    background: linear-gradient(to top, rgba(62, 39, 21, 0.3), transparent);
 }
 
 .feiyi-card-content {
     padding: 25px;
+    border-top: 1px solid rgba(201, 168, 76, 0.15);
 }
 
 .feiyi-card h3 {
     font-size: 1.5em;
     color: var(--primary-color);
     margin-bottom: 10px;
-    font-family: "STXingkai", "华文行楷", cursive;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    letter-spacing: 4px;
 }
 
 .feiyi-card p {
@@ -295,14 +350,19 @@ body::before {
 .feiyi-card-tag {
     display: inline-block;
     background: var(--accent-color);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 20px;
+    color: var(--paper-color);
+    padding: 4px 14px;
+    border-radius: 2px;
     font-size: 0.85em;
     margin-top: 15px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 1px;
 }
 
-/* 社区动态样式 */
+/* ========================================
+   社区动态 - 古风竹简式
+   ======================================== */
 .community-section {
     padding: 60px 50px;
     background: linear-gradient(135deg, var(--paper-color) 0%, var(--bg-light) 100%);
@@ -320,8 +380,8 @@ body::before {
     left: 50%;
     top: 0;
     bottom: 0;
-    width: 3px;
-    background: linear-gradient(to bottom, var(--primary-color), var(--jade-color));
+    width: 2px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--jade-color), var(--gold-color));
     transform: translateX(-50%);
 }
 
@@ -347,35 +407,41 @@ body::before {
 
 .timeline-date span {
     background: var(--primary-color);
-    color: white;
+    color: var(--paper-color);
     padding: 8px 20px;
-    border-radius: 20px;
+    border-radius: 2px;
     font-weight: bold;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 2px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
 }
 
 .timeline-content {
     flex: 1;
-    padding: 20px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    background: var(--paper-color);
+    border-radius: 2px;
+    box-shadow: 0 3px 15px rgba(107, 58, 42, 0.1);
     margin: 0 30px;
+    border: 1px solid rgba(201, 168, 76, 0.15);
 }
 
 .timeline-dot {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     background: var(--gold-color);
-    border: 4px solid white;
+    border: 3px solid var(--paper-color);
     border-radius: 50%;
     position: absolute;
     left: 50%;
     top: 25px;
     transform: translateX(-50%);
-    box-shadow: 0 0 0 4px var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-color), 0 0 10px rgba(201, 168, 76, 0.4);
 }
 
-/* 互动体验区 */
+/* ========================================
+   互动体验区
+   ======================================== */
 .experience-section {
     padding: 60px 50px;
     background: var(--ink-color);
@@ -391,19 +457,20 @@ body::before {
 }
 
 .experience-item {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 15px;
+    background: rgba(240, 228, 204, 0.08);
+    border-radius: 2px;
     padding: 40px 25px;
     text-align: center;
     transition: all 0.3s ease;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.15);
 }
 
 .experience-item:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(240, 228, 204, 0.15);
     transform: scale(1.05);
     border-color: var(--gold-color);
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
 }
 
 .experience-icon {
@@ -415,17 +482,22 @@ body::before {
     font-size: 1.3em;
     margin-bottom: 10px;
     color: var(--gold-color);
+    font-family: "STXingkai", "华文行楷", cursive;
+    letter-spacing: 3px;
 }
 
 .experience-item p {
     font-size: 0.9em;
     opacity: 0.8;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
 }
 
-/* 留言板样式 */
+/* ========================================
+   留言板 - 古风信笺式
+   ======================================== */
 .message-section {
     padding: 60px 50px;
-    background: white;
+    background: var(--paper-color);
 }
 
 .message-form {
@@ -442,41 +514,49 @@ body::before {
     margin-bottom: 8px;
     color: var(--primary-color);
     font-weight: bold;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 2px;
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
     padding: 12px 15px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 2px;
     font-size: 1em;
     transition: all 0.3s ease;
-    font-family: inherit;
+    font-family: "STSong", "华文宋体", "SimSun", "宋体", serif;
+    background: rgba(255, 255, 255, 0.6);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 10px rgba(139, 69, 19, 0.1);
+    border-color: var(--gold-color);
+    box-shadow: 0 0 10px rgba(201, 168, 76, 0.15), inset 0 0 5px rgba(201, 168, 76, 0.05);
+    background: rgba(255, 255, 255, 0.85);
 }
 
+/* 按钮 - 古风印章式 */
 .btn {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
+    color: var(--paper-color);
     padding: 12px 35px;
-    border: none;
-    border-radius: 25px;
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    border-radius: 2px;
     font-size: 1.1em;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-family: inherit;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 3px;
+    box-shadow: 0 2px 8px rgba(107, 58, 42, 0.2);
 }
 
 .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(139, 69, 19, 0.3);
+    box-shadow: 0 5px 20px rgba(107, 58, 42, 0.3);
+    border-color: var(--gold-color);
 }
 
 /* 留言展示 */
@@ -486,11 +566,14 @@ body::before {
 }
 
 .message-item {
-    background: var(--bg-light);
+    background: rgba(255, 255, 255, 0.5);
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 2px;
     margin-bottom: 20px;
-    border-left: 4px solid var(--gold-color);
+    border-left: 3px solid var(--gold-color);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-left: 3px solid var(--gold-color);
+    position: relative;
 }
 
 .message-header {
@@ -502,11 +585,14 @@ body::before {
 .message-author {
     font-weight: bold;
     color: var(--primary-color);
+    font-family: "STXingkai", "华文行楷", cursive;
+    letter-spacing: 2px;
 }
 
 .message-time {
     color: var(--text-light);
     font-size: 0.9em;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
 }
 
 .message-content {
@@ -514,12 +600,15 @@ body::before {
     line-height: 1.8;
 }
 
-/* 页脚样式 */
+/* ========================================
+   页脚 - 古风卷尾
+   ======================================== */
 .footer {
-    background: linear-gradient(135deg, var(--ink-color), #1a1a1a);
+    background: linear-gradient(135deg, var(--ink-color), #1a1208);
     color: var(--paper-color);
     padding: 50px;
     text-align: center;
+    border-top: 2px solid var(--gold-color);
 }
 
 .footer-content {
@@ -530,8 +619,10 @@ body::before {
 .footer-logo {
     font-size: 2em;
     color: var(--gold-color);
-    font-family: "STXingkai", "华文行楷", cursive;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
     margin-bottom: 20px;
+    letter-spacing: 6px;
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
 }
 
 .footer-links {
@@ -545,20 +636,26 @@ body::before {
     color: var(--paper-color);
     text-decoration: none;
     transition: color 0.3s ease;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 2px;
 }
 
 .footer-links a:hover {
     color: var(--gold-color);
+    text-shadow: 0 0 10px rgba(201, 168, 76, 0.3);
 }
 
 .copyright {
     margin-top: 30px;
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(201, 168, 76, 0.2);
     opacity: 0.7;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
 }
 
-/* 动画效果 */
+/* ========================================
+   动画效果
+   ======================================== */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -581,7 +678,9 @@ body::before {
     }
 }
 
-/* 响应式设计 */
+/* ========================================
+   响应式设计
+   ======================================== */
 @media (max-width: 768px) {
     .navbar {
         padding: 15px 20px;
@@ -590,11 +689,14 @@ body::before {
     }
 
     .nav-links {
-        gap: 15px;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     .slide-content h1 {
         font-size: 2em;
+        letter-spacing: 4px;
     }
 
     .slide-content p {
@@ -629,9 +731,28 @@ body::before {
         flex-direction: column;
         gap: 15px;
     }
+
+    .section-bg-header {
+        min-height: 200px;
+    }
+
+    .section-bg-header .bg-title {
+        font-size: 2em;
+        letter-spacing: 4px;
+    }
+
+    .section-bg-header .bg-subtitle {
+        font-size: 1em;
+    }
+
+    .baike-section-bg .baike-bg-title h2 {
+        font-size: 1.8em;
+    }
 }
 
-/* 非遗百科详情页样式 */
+/* ========================================
+   非遗百科详情页 - 古风画卷式
+   ======================================== */
 .baike-hero {
     height: 60vh;
     background-size: cover;
@@ -649,15 +770,16 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background: linear-gradient(to bottom, rgba(30, 30, 30, 0.3), rgba(30, 30, 30, 0.5));
 }
 
 .baike-hero h1 {
     color: white;
-    font-size: 3em;
-    font-family: "STXingkai", "华文行楷", cursive;
+    font-size: 3.5em;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
     z-index: 1;
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 168, 76, 0.2);
+    letter-spacing: 10px;
 }
 
 .baike-content {
@@ -670,6 +792,8 @@ body::before {
     font-size: 1.1em;
     margin-bottom: 20px;
     text-indent: 2em;
+    line-height: 2;
+    font-family: "STSong", "华文宋体", "SimSun", "宋体", serif;
 }
 
 .baike-gallery {
@@ -681,12 +805,14 @@ body::before {
 
 .baike-gallery img {
     width: 100%;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
+    border-radius: 2px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(201, 168, 76, 0.2);
 }
 
 .baike-gallery img:hover {
     transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(107, 58, 42, 0.2);
 }
 
 /* 滚动显示动画 */
@@ -699,4 +825,678 @@ body::before {
 .scroll-reveal.revealed {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* ========================================
+   高级动效样式 - 古风水墨风
+   ======================================== */
+
+/* 加载动画遮罩 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--ink-color), #2a1f17);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-logo {
+    font-size: 3.5em;
+    color: var(--gold-color);
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    margin-bottom: 30px;
+    animation: pulse 1.5s ease-in-out infinite;
+    letter-spacing: 10px;
+    text-shadow: 0 0 30px rgba(201, 168, 76, 0.4);
+}
+
+.loading-ink {
+    width: 200px;
+    height: 3px;
+    background: rgba(240, 228, 204, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-ink::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+    animation: inkFlow 1.5s ease-in-out infinite;
+}
+
+@keyframes inkFlow {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.03); }
+}
+
+/* 页面过渡效果 */
+.page-transition {
+    animation: fadeInPage 0.6s ease forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 滚动进度条 - 古金水墨风 */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), var(--gold-color), var(--jade-color));
+    z-index: 1001;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 8px var(--gold-color);
+}
+
+.scroll-progress::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 20px;
+    height: 100%;
+    background: radial-gradient(circle, var(--gold-color) 0%, transparent 70%);
+    animation: progressGlow 1s ease-in-out infinite;
+}
+
+@keyframes progressGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* 粒子容器 - 金色落叶感 */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatParticle 18s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* 鼠标光效 - 古金色水墨晕 */
+.mouse-glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+body:hover .mouse-glow {
+    opacity: 1;
+}
+
+/* ========================================
+   暗黑模式 - 夜间水墨风
+   ======================================== */
+[data-theme="dark"] {
+    --bg-light: #1a1510;
+    --text-dark: #d4c5a9;
+    --text-light: #9a8b6f;
+    --paper-color: #2a2218;
+    --ink-color: #0d0a07;
+}
+
+[data-theme="dark"] body {
+    background-color: #0d0a07;
+}
+
+[data-theme="dark"] .feiyi-section,
+[data-theme="dark"] .message-section,
+[data-theme="dark"] section[style*="background: white"],
+[data-theme="dark"] section[style*="background:white"] {
+    background: #1a1510 !important;
+}
+
+[data-theme="dark"] .feiyi-card,
+[data-theme="dark"] .timeline-content,
+[data-theme="dark"] .message-item {
+    background: #2a2218;
+    border-color: rgba(201, 168, 76, 0.2);
+}
+
+[data-theme="dark"] .navbar {
+    background: linear-gradient(135deg, #1a1510, #2a2218) !important;
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ink-color), #2a1f17);
+    border: 1px solid var(--gold-color);
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.3), 0 0 10px rgba(201, 168, 76, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+}
+
+/* ========================================
+   数据统计区域 - 古风碑刻式
+   ======================================== */
+.stats-section {
+    padding: 80px 50px;
+    background: linear-gradient(135deg, var(--ink-color), #2a1f17);
+    color: white;
+    border-top: 1px solid rgba(201, 168, 76, 0.3);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 30px;
+}
+
+.stat-number {
+    font-size: 3.5em;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    color: var(--gold-color);
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+}
+
+.stat-label {
+    font-size: 1.1em;
+    margin-top: 10px;
+    opacity: 0.9;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   卡片3D效果 - 古风翻卷感
+   ======================================== */
+.feiyi-card {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.feiyi-card-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.feiyi-card:hover .feiyi-card-inner {
+    transform: rotateY(3deg) rotateX(3deg);
+}
+
+.feiyi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent, rgba(201, 168, 76, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.feiyi-card:hover::before {
+    opacity: 1;
+}
+
+/* 卡片光晕效果 */
+.card-glow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.feiyi-card:hover .card-glow {
+    opacity: 1;
+}
+
+/* 打字机效果 */
+.typewriter {
+    overflow: hidden;
+    border-right: 2px solid var(--gold-color);
+    white-space: nowrap;
+    animation: typing 3s steps(20, end), blinkCursor 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blinkCursor {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--gold-color); }
+}
+
+/* 波浪动画背景 */
+.wave-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23F0E4CC' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+    background-size: cover;
+    animation: waveMove 10s linear infinite;
+}
+
+@keyframes waveMove {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 1440px; }
+}
+
+/* 视差滚动元素 */
+.parallax-element {
+    will-change: transform;
+}
+
+/* 浮动动画 */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* 发光文字 - 古金辉 */
+.glow-text {
+    text-shadow: 0 0 10px currentColor, 0 0 20px rgba(201, 168, 76, 0.5), 0 0 30px rgba(201, 168, 76, 0.3);
+}
+
+/* 磁性按钮 */
+.magnetic-btn {
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+/* 涟漪效果 */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.3);
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 图片悬停效果 */
+.image-zoom-container {
+    overflow: hidden;
+}
+
+.image-zoom-container img {
+    transition: transform 0.5s ease;
+}
+
+.image-zoom-container:hover img {
+    transform: scale(1.1);
+}
+
+/* 闪烁星星效果 - 古金星光 */
+.sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--gold-color);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: sparkleAnim 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkleAnim {
+    0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1) rotate(180deg); opacity: 1; }
+}
+
+/* ========================================
+   板块背景底图样式 - 古风画轴
+   ======================================== */
+
+/* 板块背景底图容器 */
+.section-bg-header {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* 背景底图上的半透明遮罩 */
+.section-bg-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 26, 18, 0.55) 0%,
+        rgba(30, 26, 18, 0.35) 50%,
+        rgba(30, 26, 18, 0.6) 100%
+    );
+    z-index: 1;
+}
+
+/* 背景底图底部古金边框装饰 */
+.section-bg-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+    z-index: 3;
+}
+
+/* 背景底图上的标题文字 */
+.section-bg-header .bg-title {
+    position: relative;
+    z-index: 2;
+    color: var(--paper-color);
+    font-size: 2.8em;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7), 0 0 30px rgba(201, 168, 76, 0.2);
+    letter-spacing: 10px;
+}
+
+.section-bg-header .bg-subtitle {
+    position: relative;
+    z-index: 2;
+    color: rgba(240, 228, 204, 0.85);
+    font-size: 1.2em;
+    margin-top: 12px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 3px;
+}
+
+.section-bg-header .bg-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+/* 不同风格的遮罩色 */
+.section-bg-header.bg-jade::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(59, 122, 87, 0.5) 0%,
+        rgba(59, 122, 87, 0.3) 50%,
+        rgba(59, 122, 87, 0.55) 100%
+    );
+}
+
+.section-bg-header.bg-ink::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 30, 30, 0.6) 0%,
+        rgba(30, 30, 30, 0.4) 50%,
+        rgba(30, 30, 30, 0.65) 100%
+    );
+}
+
+.section-bg-header.bg-red::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(178, 34, 34, 0.5) 0%,
+        rgba(178, 34, 34, 0.3) 50%,
+        rgba(178, 34, 34, 0.55) 100%
+    );
+}
+
+.section-bg-header.bg-gold::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(201, 168, 76, 0.5) 0%,
+        rgba(201, 168, 76, 0.3) 50%,
+        rgba(201, 168, 76, 0.55) 100%
+    );
+}
+
+.section-bg-header.bg-blue::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(65, 105, 225, 0.45) 0%,
+        rgba(65, 105, 225, 0.25) 50%,
+        rgba(65, 105, 225, 0.5) 100%
+    );
+}
+
+.section-bg-header.bg-green::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(59, 122, 87, 0.5) 0%,
+        rgba(59, 122, 87, 0.3) 50%,
+        rgba(59, 122, 87, 0.55) 100%
+    );
+}
+
+/* 百科页各项目背景底图 */
+.baike-section-bg {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    overflow: hidden;
+}
+
+.baike-section-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 26, 18, 0.1) 0%,
+        rgba(30, 26, 18, 0.5) 100%
+    );
+    z-index: 1;
+}
+
+.baike-section-bg::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+    z-index: 3;
+}
+
+.baike-section-bg .baike-bg-title {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.baike-section-bg .baike-bg-title h2 {
+    color: var(--paper-color);
+    font-size: 2.5em;
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7), 0 0 30px rgba(201, 168, 76, 0.2);
+    letter-spacing: 8px;
+}
+
+/* ========================================
+   全局古风装饰元素
+   ======================================== */
+
+/* 通用古风分割线 */
+.section-divider {
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
+    opacity: 0.3;
+    margin: 0;
+}
+
+/* select下拉框古风化 */
+select {
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+    letter-spacing: 1px;
+}
+
+/* input古风化 */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea {
+    font-family: "STSong", "华文宋体", "SimSun", "宋体", serif !important;
+}
+
+/* 通用section内h2/h3古风化 */
+section h2,
+section h3 {
+    font-family: "STXingkai", "华文行楷", "LiSu", "隶书", cursive;
+    letter-spacing: 3px;
+}
+
+/* 通用section内p古风化 */
+section p {
+    font-family: "STKaiti", "华文楷体", "KaiTi", "楷体", "STSong", serif;
+}
+
+/* 古风角装饰 */
+.ancient-corner {
+    position: relative;
+}
+
+.ancient-corner::before,
+.ancient-corner::after {
+    content: "╬";
+    position: absolute;
+    color: var(--gold-color);
+    font-size: 1.2em;
+    opacity: 0.4;
+}
+
+.ancient-corner::before {
+    top: 10px;
+    left: 10px;
+}
+
+.ancient-corner::after {
+    bottom: 10px;
+    right: 10px;
 }

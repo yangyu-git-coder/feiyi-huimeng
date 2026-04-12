@@ -9,6 +9,24 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- 加载动画 -->
+    <div class="loading-overlay">
+        <div class="loading-logo">非遗绘梦</div>
+        <div class="loading-ink"></div>
+    </div>
+
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress"></div>
+
+    <!-- 粒子背景 -->
+    <div class="particles-container"></div>
+
+    <!-- 鼠标光效 -->
+    <div class="mouse-glow"></div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-toggle" title="切换主题">🌙</button>
+
     <!-- 导航栏 -->
     <nav class="navbar">
         <a href="index.html" class="logo">非遗绘梦 · 云客厅</a>
@@ -19,12 +37,13 @@
             <li><a href="experience.html">互动体验</a></li>
             <li><a href="#register">活动报名</a></li>
             <li><a href="message.html">留言板</a></li>
+            <li><a href="admin.html" class="admin-btn">管理后台</a></li>
         </ul>
     </nav>
 
     <!-- 轮播图区域 -->
     <section class="hero-slider">
-        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('assets/images/hero1.jpg'); background-color: #8B4513;">
+        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('assets/images/首页轮播/非遗绘梦，缤纷社区.jpg'); background-color: #8B4513;">
             <div class="slide-content">
                 <h1>非遗绘梦，缤纷社区</h1>
                 <p>传承千年文化，点亮社区生活。让非物质文化遗产走进昆明市呈贡区致远社区。</p>
@@ -53,9 +72,12 @@
 
     <!-- 非遗项目介绍 -->
     <section class="feiyi-section" id="feiyi">
-        <div class="section-title scroll-reveal">
-            <h2>非遗项目</h2>
-            <p>探索云南丰富的非物质文化遗产，感受传统文化的魅力</p>
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header" style="background-image: url('assets/images/backgrounds/水墨画背景_2026-04-12T03-08-39.png'); background-color: #8B4513;">
+            <div class="bg-content">
+                <div class="bg-title">非遗项目</div>
+                <div class="bg-subtitle">探索云南丰富的非物质文化遗产，感受传统文化的魅力</div>
+            </div>
         </div>
 
         <div class="feiyi-grid">
@@ -135,9 +157,12 @@
 
     <!-- 社区动态预览 -->
     <section class="community-section" id="community-preview">
-        <div class="section-title scroll-reveal">
-            <h2>社区动态</h2>
-            <p>非遗活动走进社区，精彩瞬间记录</p>
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-jade" style="background-image: url('assets/images/剪纸/致远社区剪纸活动/NR8AVjViQ1FBM01Ua3hOalE1TnpPbnFrTm8uam50QXchIQUAcXVuZ3o!.jpeg'); background-color: #00A86B;">
+            <div class="bg-content">
+                <div class="bg-title">社区动态</div>
+                <div class="bg-subtitle">非遗活动走进社区，精彩瞬间记录</div>
+            </div>
         </div>
 
         <div class="activity-timeline">
@@ -201,30 +226,62 @@
         </div>
     </section>
 
+    <!-- 数据统计区域 -->
+    <section class="stats-section">
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-ink" style="background-image: url('assets/images/金箔画/致远金箔画/NR8AVjViQ2dBeE1EWXhNRFUwTkRNM0dBclFhSkNJeUNBIQUAcXVuZ3o!.jpeg');">
+            <div class="bg-content">
+                <div class="bg-title" style="color: var(--gold-color);">项目成果</div>
+                <div class="bg-subtitle">数字见证非遗传承的力量</div>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item scroll-reveal">
+                <div class="stat-number" data-target="8">0</div>
+                <div class="stat-label">非遗项目</div>
+            </div>
+            <div class="stat-item scroll-reveal">
+                <div class="stat-number" data-target="200">0</div>
+                <div class="stat-label">参与人次</div>
+            </div>
+            <div class="stat-item scroll-reveal">
+                <div class="stat-number" data-target="12">0</div>
+                <div class="stat-label">社区活动</div>
+            </div>
+            <div class="stat-item scroll-reveal">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">传承作品</div>
+            </div>
+        </div>
+    </section>
+
     <!-- 活动报名区 -->
     <section id="register" style="background: linear-gradient(135deg, var(--jade-color), #3CB371); padding: 80px 50px; color: white;">
-        <div class="section-title scroll-reveal">
-            <h2 style="color: white;">活动报名</h2>
-            <p style="color: rgba(255,255,255,0.9);">加入我们，体验非遗文化的魅力</p>
+        <!-- 板块背景底图 -->
+        <div class="section-bg-header bg-green" style="background-image: url('assets/images/捶草印花/微信图片_20260405192753_2183_42.jpg');">
+            <div class="bg-content">
+                <div class="bg-title">活动报名</div>
+                <div class="bg-subtitle">加入我们，体验非遗文化的魅力</div>
+            </div>
         </div>
 
         <div style="max-width: 900px; margin: 0 auto;">
-            <div class="scroll-reveal" style="background: rgba(255,255,255,0.95); border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+            <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.95); border-radius: 2px; padding: 40px; box-shadow: 0 8px 30px rgba(107, 58, 42, 0.15); border: 1px solid rgba(201, 168, 76, 0.2);">
                 <form id="registerForm">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
                         <div>
                             <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">姓名 *</label>
-                            <input type="text" id="regName" required style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; box-sizing: border-box;" placeholder="请输入您的姓名">
+                            <input type="text" id="regName" required style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; box-sizing: border-box;" placeholder="请输入您的姓名">
                         </div>
                         <div>
                             <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">联系电话 *</label>
-                            <input type="tel" id="regPhone" required style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; box-sizing: border-box;" placeholder="请输入联系电话">
+                            <input type="tel" id="regPhone" required style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; box-sizing: border-box;" placeholder="请输入联系电话">
                         </div>
                     </div>
 
                     <div style="margin-top: 25px;">
                         <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">选择活动项目 *</label>
-                        <select id="regActivity" required style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; background: white; box-sizing: border-box;">
+                        <select id="regActivity" required style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; background: rgba(240, 228, 204, 0.6); box-sizing: border-box;">
                             <option value="">请选择要参加的活动</option>
                             <option value="wamao">瓦猫制作体验</option>
                             <option value="zharan">扎染技艺学习</option>
@@ -239,7 +296,7 @@
 
                     <div style="margin-top: 25px;">
                         <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">参与人数</label>
-                        <select id="regNumber" style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; background: white; box-sizing: border-box;">
+                        <select id="regNumber" style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; background: rgba(240, 228, 204, 0.6); box-sizing: border-box;">
                             <option value="1">1人</option>
                             <option value="2">2人</option>
                             <option value="3">3人</option>
@@ -250,7 +307,7 @@
 
                     <div style="margin-top: 25px;">
                         <label style="display: block; color: var(--primary-color); margin-bottom: 8px; font-weight: bold;">备注信息</label>
-                        <textarea id="regRemark" rows="3" style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; resize: vertical; box-sizing: border-box;" placeholder="如有特殊需求或问题，请在此说明"></textarea>
+                        <textarea id="regRemark" rows="3" style="width: 100%; padding: 12px 15px; border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 2px; font-size: 1em; resize: vertical; box-sizing: border-box;" placeholder="如有特殊需求或问题，请在此说明"></textarea>
                     </div>
 
                     <div style="margin-top: 30px; text-align: center;">
@@ -266,12 +323,12 @@
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
-                <div class="scroll-reveal" style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; text-align: center;">
+                <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.1); padding: 25px; border-radius: 2px; text-align: center; border: 1px solid rgba(201, 168, 76, 0.15);">
                     <div style="font-size: 2em; margin-bottom: 10px;">📍</div>
                     <h4 style="margin-bottom: 8px;">活动地点</h4>
                     <p style="font-size: 0.9em; opacity: 0.9;">昆明市呈贡区<br>致远社区文化中心</p>
                 </div>
-                <div class="scroll-reveal" style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; text-align: center;">
+                <div class="scroll-reveal" style="background: rgba(240, 228, 204, 0.1); padding: 25px; border-radius: 2px; text-align: center; border: 1px solid rgba(201, 168, 76, 0.15);">
                     <div style="font-size: 2em; margin-bottom: 10px;">📧</div>
                     <h4 style="margin-bottom: 8px;">咨询邮箱</h4>
                     <p style="font-size: 0.9em; opacity: 0.9;">1394076724@qq.com</p>
@@ -311,7 +368,8 @@
                 phone: document.getElementById('regPhone').value,
                 activity: document.getElementById('regActivity').value,
                 number: document.getElementById('regNumber').value,
-                remark: document.getElementById('regRemark').value
+                remark: document.getElementById('regRemark').value,
+                time: new Date().toLocaleString('zh-CN')
             };
 
             // 验证数据
@@ -327,12 +385,14 @@
                 return;
             }
 
+            // 保存到localStorage
+            let registrations = JSON.parse(localStorage.getItem('feiyiActivityReg') || '[]');
+            registrations.unshift(formData);
+            localStorage.setItem('feiyiActivityReg', JSON.stringify(registrations));
+
             // 隐藏表单，显示成功提示
             document.getElementById('registerForm').style.display = 'none';
             document.getElementById('registerSuccess').style.display = 'block';
-
-            // 控制台输出报名信息（实际项目中应发送到服务器）
-            console.log('报名信息：', formData);
         });
     </script>
 </body>
